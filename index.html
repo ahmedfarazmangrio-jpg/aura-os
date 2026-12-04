@@ -1,12 +1,191 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
 <title>AURA OS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;height:100vh;overflow:hidden;color:white;
+ font-family:system-ui,Arial;
+ background:radial-gradient(ellipse at 20% 20%,#526b99 0%,transparent 45%),
+ radial-gradient(ellipse at 85% 75%,#805a9c 0%,transparent 48%),
+ linear-gradient(145deg,#111827,#151222);
+}
+button{color:white;border:0;cursor:pointer;font:inherit}
+#home{height:100%;padding:22px;display:flex;flex-direction:column;
+ justify-content:space-between}
+.glass{
+ background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.24);
+ box-shadow:0 12px 40px #0003,inset 0 1px 1px #ffffff35;
+ backdrop-filter:blur(28px) saturate(180%);
+ -webkit-backdrop-filter:blur(28px) saturate(180%);
+ border-radius:28px;
+}
+.status{display:flex;justify-content:space-between;font-size:13px}
+.clock{font-size:76px;font-weight:250;letter-spacing:-5px}
+.date{font-size:17px;opacity:.8}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.widget{padding:19px;min-height:105px}
+.widget strong{font-size:20px}
+.widget small{display:block;opacity:.7;margin-top:8px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.app{text-align:center;background:none;padding:5px;font-size:12px}
+.app span{display:grid;place-items:center;margin:auto auto 7px;
+ width:55px;height:55px;border-radius:19px;
+ background:linear-gradient(145deg,#ffffff65,#ffffff12);
+ border:1px solid #ffffff50;font-size:23px;
+ box-shadow:0 8px 20px #0003}
+.dock{display:flex;justify-content:space-around;padding:13px}
+.dock button{background:none;font-size:25px}
+#panel,#settings,#drawer{
+ position:absolute;inset:0;padding:25px;display:none;
+ overflow:auto;background:rgba(15,18,30,.55);
+ backdrop-filter:blur(35px);-webkit-backdrop-filter:blur(35px)
+}
+#panel h2,#settings h2,#drawer h2{font-size:30px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:20px;text-align:left;min-height:85px}
+.tile.active{background:rgba(130,170,255,.4)}
+.row{padding:18px;margin:12px 0;display:flex;
+ justify-content:space-between;align-items:center}
+input[type=range]{width:100%;accent-color:white}
+.close{padding:12px 18px;border-radius:18px;background:#ffffff25}
+input[type=checkbox]{width:22px;height:22px;accent-color:#9cbaff}
+.wallpapers{display:flex;gap:12px;flex-wrap:wrap}
+.wall{width:65px;height:65px;border-radius:20px;border:2px solid white}
+#drawer .apps{margin-top:30px}
+</style>
 </head>
-<body style="margin:0">
-<iframe src="design/prototype/index.html"
-style="width:100%;height:100vh;border:0">
-</iframe>
+<body>
+
+<div id="home">
+ <div class="status">
+  <span id="timeSmall">12:00</span>
+  <span>● Wi-Fi　 4G　 ▰</span>
+ </div>
+
+ <div>
+  <div class="clock" id="clock">12:00</div>
+  <div class="date" id="date">Monday, December 4</div>
+ </div>
+
+ <div class="widgets">
+  <div class="widget glass">
+   <strong>Good day.</strong>
+   <small>Welcome to AURA</small>
+  </div>
+  <div class="widget glass">
+   <strong>◉ AURA</strong>
+   <small>Your world, your way</small>
+  </div>
+ </div>
+
+ <div class="apps">
+  <button class="app" onclick="openDrawer()"><span>▦</span>Apps</button>
+  <button class="app" onclick="openSettings()"><span>⚙</span>Settings</button>
+  <button class="app" onclick="alert('Browser demo')"><span>◎</span>Browser</button>
+  <button class="app" onclick="alert('Camera requires native Android integration')"><span>◉</span>Camera</button>
+ </div>
+
+ <div class="dock glass">
+  <button onclick="openDrawer()">▦</button>
+  <button onclick="openSettings()">⚙</button>
+  <button onclick="openPanel()">☷</button>
+  <button onclick="openDrawer()">◉</button>
+ </div>
+ <button class="close" onclick="openPanel()">Swipe-free Control Center ↓</button>
+</div>
+
+<div id="panel">
+ <button class="close" onclick="closeAll()">← Home</button>
+ <h2>Control Center</h2>
+ <div class="tiles">
+  <button class="tile glass active" onclick="toggle(this)">◉ Wi-Fi<br>Connected</button>
+  <button class="tile glass active" onclick="toggle(this)">✈ Airplane mode</button>
+  <button class="tile glass" onclick="toggle(this)">◐ Bluetooth</button>
+  <button class="tile glass" onclick="toggle(this)">☾ Do not disturb</button>
+  <button class="tile glass" onclick="toggle(this)">⌁ Battery saver</button>
+  <button class="tile glass" onclick="toggle(this)">◉ Location</button>
+ </div>
+ <div class="row glass">
+  <label>☼ Brightness</label>
+  <input type="range" min="10" max="100" value="80"
+  oninput="document.body.style.filter='brightness('+this.value/80+')'">
+ </div>
+ <div class="row glass">
+  <label>◖ Volume</label>
+  <input type="range" min="0" max="100" value="60">
+ </div>
+</div>
+
+<div id="settings">
+ <button class="close" onclick="closeAll()">← Home</button>
+ <h2>Settings</h2>
+ <div class="row glass">◉ Network & Internet <span>›</span></div>
+ <div class="row glass">◐ Bluetooth <span>›</span></div>
+ <div class="row glass">☼ Display & Brightness <span>›</span></div>
+ <div class="row glass">◈ Wallpapers & Personalization <span>›</span></div>
+ <div class="row glass">🔋 Battery <span>›</span></div>
+ <div class="row glass">▣ Storage <span>›</span></div>
+ <div class="row glass">⌕ Privacy & Permissions <span>›</span></div>
+ <div class="row glass">◉ Security <span>›</span></div>
+ <div class="row glass">♧ Apps <span>›</span></div>
+ <div class="row glass">♧ Accessibility <span>›</span></div>
+ <div class="row glass">ⓘ About AURA OS <span>0.2</span></div>
+ <h3>Personalization</h3>
+ <div class="wallpapers">
+  <button class="wall" style="background:#263d72" onclick="wall('#263d72')"></button>
+  <button class="wall" style="background:#704a8d" onclick="wall('#704a8d')"></button>
+  <button class="wall" style="background:#285e60" onclick="wall('#285e60')"></button>
+  <button class="wall" style="background:#171923" onclick="wall('#171923')"></button>
+ </div>
+</div>
+
+<div id="drawer">
+ <button class="close" onclick="closeAll()">← Home</button>
+ <h2>All Applications</h2>
+ <div class="apps">
+  <button class="app"><span>◎</span>Camera</button>
+  <button class="app"><span>◉</span>Browser</button>
+  <button class="app"><span>♫</span>Music</button>
+  <button class="app"><span>▣</span>Gallery</button>
+  <button class="app"><span>⚙</span>Settings</button>
+  <button class="app"><span>◈</span>Files</button>
+  <button class="app"><span>▤</span>Calendar</button>
+  <button class="app"><span>◷</span>Clock</button>
+ </div>
+</div>
+
+<script>
+function updateClock(){
+ const d=new Date();
+ const t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('clock').textContent=t;
+ document.getElementById('timeSmall').textContent=t;
+ document.getElementById('date').textContent=
+ d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+}
+updateClock();setInterval(updateClock,1000);
+function hide(){
+ ['panel','settings','drawer'].forEach(id=>
+ document.getElementById(id).style.display='none');
+ document.getElementById('home').style.display='flex';
+}
+function closeAll(){hide()}
+function openPanel(){hide();panel.style.display='block'}
+function openSettings(){hide();settings.style.display='block'}
+function openDrawer(){hide();drawer.style.display='block'}
+function toggle(el){el.classList.toggle('active')}
+function wall(color){
+ document.body.style.background=
+ 'radial-gradient(ellipse at 20% 20%,'+color+',transparent 60%),'+
+ 'linear-gradient(145deg,#111827,#151222)';
+}
+</script>
 </body>
 </html>
