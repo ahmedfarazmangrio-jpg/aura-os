@@ -3,433 +3,500 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10101c">
-<title>AURA OS 0.4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101321">
+<title>AURA OS 1.0</title>
 <style>
+:root{
+ --bg:#101321;--glass:rgba(255,255,255,.12);
+ --edge:rgba(255,255,255,.25);--blur:30px;
+ --accent:#b9d4ff;--text:white;
+}
 *{box-sizing:border-box}
 body{
- margin:0;color:white;font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 20% 15%,#465b86,transparent 45%),
- radial-gradient(ellipse at 85% 75%,#75477d,transparent 48%),#10101c;
- min-height:100vh;
+ margin:0;color:var(--text);font-family:system-ui,Arial;
+ min-height:100dvh;
+ background:radial-gradient(ellipse at 15% 15%,#506a9c 0%,transparent 48%),
+ radial-gradient(ellipse at 85% 80%,#80518b 0%,transparent 48%),
+ var(--bg);
+ background-attachment:fixed;
 }
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .glass{
- background:rgba(255,255,255,.105);
- border:1px solid rgba(255,255,255,.22);
- backdrop-filter:blur(28px) saturate(180%);
- -webkit-backdrop-filter:blur(28px) saturate(180%);
- box-shadow:inset 0 1px 1px #ffffff25,0 10px 35px #0002;
+ background:var(--glass);border:1px solid var(--edge);
+ backdrop-filter:blur(var(--blur)) saturate(190%);
+ -webkit-backdrop-filter:blur(var(--blur)) saturate(190%);
+ box-shadow:inset 0 1px 1px #ffffff35,0 12px 35px #0003;
  border-radius:25px;
 }
-header{padding:22px;display:flex;justify-content:space-between}
-#time{font-size:14px}
-#screen{padding:20px;max-width:650px;margin:auto;min-height:85vh}
-h1{font-size:35px;font-weight:500}
-h2{font-size:23px;font-weight:500}
-p{color:#d0d0e0}
-.widget{padding:22px;margin:18px 0}
-.clock{font-size:65px;font-weight:200;letter-spacing:-3px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin:30px 0}
-.app{text-align:center;border:0;background:none}
-.appicon{
- width:65px;height:65px;margin:auto auto 9px;
- border-radius:21px;display:grid;place-items:center;
- font-size:27px;color:white;
- background:linear-gradient(145deg,#ffffff55,#ffffff12);
- border:1px solid #ffffff55;
- box-shadow:0 8px 20px #0003,inset 0 1px 2px #ffffff66;
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 22px;position:sticky;top:0;z-index:4;
+ background:#11142130;backdrop-filter:blur(20px);
 }
-.app small{font-size:12px}
-.dock{display:flex;justify-content:space-around;padding:17px;margin-top:35px}
-.dock button{background:none;border:0;font-size:25px}
-.page{display:none;animation:appear .3s ease}
+.brand{font-weight:750;letter-spacing:4px}
+#clockSmall{font-size:13px}
+main{max-width:650px;margin:auto;padding:15px 20px 100px}
+.page{display:none;animation:enter .25s ease}
 .page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.back{background:none;border:0;font-size:17px;padding:12px 0}
-.search{
- width:100%;padding:15px;border:1px solid #ffffff40;
- background:#ffffff15;border-radius:15px;outline:none;margin:10px 0 20px
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+h1{font-size:34px;font-weight:550;letter-spacing:-1px;margin:20px 0}
+h2{font-size:21px;font-weight:550}
+p,.muted{color:#d0d2df}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+.btn{
+ border:1px solid #ffffff40;background:#ffffff19;
+ padding:12px 16px;border-radius:15px;
 }
-.group{margin:18px 0}
-.group h3{font-size:13px;color:#c3c5dc;margin:20px 8px 10px}
-.item{
- display:flex;align-items:center;justify-content:space-between;
- padding:16px 13px;border-bottom:1px solid #ffffff19;
- gap:12px
-}
-.item:first-child{border-radius:18px 18px 0 0}
-.item:last-child{border:0;border-radius:0 0 18px 18px}
-.itemleft{display:flex;align-items:center;gap:13px}
-.symbol{
- width:39px;height:39px;border-radius:13px;
+.hero{padding:25px;margin:18px 0}
+.bigtime{font-size:67px;font-weight:220;letter-spacing:-4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin:28px 0}
+.app{background:none;border:0;text-align:center;min-width:0}
+.appicon{
+ width:59px;height:59px;margin:0 auto 8px;border-radius:20px;
  display:grid;place-items:center;
- background:#ffffff20;font-size:19px
+ background:linear-gradient(145deg,#ffffff70,#ffffff12);
+ border:1px solid #ffffff60;
+ box-shadow:inset 0 1px 3px #fff7,0 8px 20px #0003;
 }
-.item small{display:block;color:#c5c5d5;margin-top:4px}
-.switch{width:48px;height:27px;position:relative;flex-shrink:0}
+.appicon svg{width:29px;height:29px;fill:none;stroke:white;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app small{font-size:11px}
+.dock{display:flex;justify-content:space-around;padding:14px;margin-top:25px}
+.dock button{background:none;border:0;font-size:23px}
+.back{background:none;border:0;padding:12px 0;font-size:16px}
+.search,.field{
+ width:100%;padding:14px;border:1px solid #ffffff35;
+ border-radius:14px;background:#ffffff16;color:white;
+ outline:none;margin:8px 0;
+}
+.group{margin:17px 0;overflow:hidden}
+.group h3{padding:12px 15px 3px;font-size:12px;color:#c5c9dd;text-transform:uppercase;letter-spacing:1px}
+.settingrow{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:14px 13px;border-bottom:1px solid #ffffff17;
+ min-height:65px;
+}
+.settingrow:last-child{border:0}
+.settingleft{display:flex;align-items:center;gap:12px;min-width:0}
+.symbol{
+ width:38px;height:38px;flex-shrink:0;border-radius:13px;
+ display:grid;place-items:center;background:#ffffff1e;
+}
+.symbol svg{width:21px;height:21px;fill:none;stroke:white;stroke-width:1.7}
+.settingrow b{font-size:14px;font-weight:550}
+.settingrow small{display:block;font-size:11px;color:#c4c6d5;margin-top:3px}
+.switch{width:44px;height:25px;position:relative;flex-shrink:0}
 .switch input{display:none}
-.track{position:absolute;inset:0;border-radius:30px;background:#777}
-.track:after{content:"";position:absolute;width:21px;height:21px;top:3px;left:3px;border-radius:50%;background:white;transition:.2s}
-.switch input:checked+.track{background:#55bc9c}
-.switch input:checked+.track:after{transform:translateX(21px)}
-.range{width:100%;accent-color:#c6baff}
-.action{
- padding:14px 18px;border:1px solid #ffffff40;
- background:#ffffff20;border-radius:15px;width:100%;margin:6px 0
-}
-.profile{text-align:center;padding:25px}
+.track{position:absolute;inset:0;background:#777;border-radius:30px}
+.track:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+.switch input:checked+.track{background:#51b99a}
+.switch input:checked+.track:after{transform:translateX(19px)}
+.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:20px;text-align:left;min-height:85px}
+.tile.active{background:#a6c5ff45}
+input[type=range]{width:100%;accent-color:#c7d9ff}
+.sliderbox{padding:16px;margin:12px 0}
+.profile{text-align:center;padding:24px}
 .avatar{
  width:85px;height:85px;border-radius:50%;margin:auto;
- display:grid;place-items:center;font-size:34px;
- background:linear-gradient(135deg,#b7d9ff,#a57bc9);
- color:#29243c
+ display:grid;place-items:center;font-size:30px;
+ background:linear-gradient(135deg,#d2e3ff,#8c72c3);color:#28243e;
 }
-input[type=text],input[type=email]{
- background:#ffffff16;border:1px solid #ffffff35;
- border-radius:12px;padding:13px;width:100%;margin:7px 0
+.wallpapers{display:flex;gap:12px;flex-wrap:wrap}
+.wall{width:65px;height:65px;border:1px solid white;border-radius:18px}
+#toast{
+ position:fixed;bottom:95px;left:50%;transform:translateX(-50%);
+ background:#252b40;padding:12px 18px;border-radius:20px;
+ z-index:20;display:none;max-width:90%;font-size:13px;
 }
-#cameraPreview{width:100%;border-radius:20px;margin-top:15px}
-@media(max-width:390px){.grid{gap:9px}.appicon{width:57px;height:57px}}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:5;
+ padding:10px max(15px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));
+ background:#15192a88;backdrop-filter:blur(25px);
+ display:flex;justify-content:space-around;
+ border-top:1px solid #ffffff20;
+}
+nav button{background:none;border:0;font-size:21px;opacity:.85}
+nav button span{display:block;font-size:9px;margin-top:4px}
+#lock{
+ position:fixed;inset:0;z-index:15;display:none;
+ background:linear-gradient(145deg,#283f6d,#171629,#694b7e);
+ text-align:center;padding:60px 20px;
+ flex-direction:column;justify-content:space-between;
+}
+#lock .bigtime{font-size:80px}
+#lock button{padding:15px 30px;border-radius:30px;background:#ffffff30;border:1px solid white}
+#updateBanner{padding:15px;margin:15px 0;display:none}
+select{background:#292e44;border:1px solid #ffffff40;padding:8px;border-radius:10px}
+@media(max-width:380px){.grid{gap:15px 5px}.appicon{width:54px;height:54px}}
 </style>
 </head>
 <body>
-<header>
- <span id="time">12:00</span>
- <span>AURA OS 0.4　◉</span>
-</header>
 
-<main id="screen">
+<!-- ORIGINAL VECTOR ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6v-2h.5A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.5 1h.1v2h-.1a1.7 1.7 0 0 0-1.5 2z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="14" r="4"/></symbol>
+<symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M2 8h12M8 22l6-10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="#34d399" stroke="none"/><path d="m5 3 12 9-12 9" stroke="#a8c7fa"/></symbol>
+<symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="white"/></symbol>
+<symbol id="i-maps" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 6-6 4 4 3-3 4 5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-files" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 10v5M11 9l-3 4h4l-1 3 4-5h-4z"/></symbol>
+</svg>
 
-<section id="home" class="page active">
- <h1>AURA</h1>
- <p>Your world, your way.</p>
- <div class="widget glass">
-  <div class="clock" id="clock">12:00</div>
+<header><span class="brand">AURA</span><span id="clockSmall">12:00</span><button class="btn" onclick="openPage('control')">☷</button></header>
+
+<main>
+<section class="page active" id="home">
+ <p class="muted">YOUR PERSONAL SPACE</p>
+ <h1>Good day.</h1>
+ <div class="hero glass">
+  <div class="bigtime" id="clock">12:00</div>
   <p id="date"></p>
-  <h2>Good day.</h2>
-  Welcome to your personal space.
+  <span class="muted">AURA OS 1.0 · Liquid Glass</span>
  </div>
- <div class="grid">
-  <button class="app" onclick="openApp('Apps')"><div class="appicon">▦</div><small>Apps</small></button>
-  <button class="app" onclick="openPage('settings')"><div class="appicon">⚙</div><small>Settings</small></button>
-  <button class="app" onclick="openPage('browser')"><div class="appicon">◎</div><small>Browser</small></button>
-  <button class="app" onclick="openPage('camera')"><div class="appicon">◉</div><small>Camera</small></button>
-  <button class="app" onclick="openPage('files')"><div class="appicon">▤</div><small>Files</small></button>
-  <button class="app" onclick="openPage('calculator')"><div class="appicon">＋</div><small>Calculator</small></button>
-  <button class="app" onclick="openPage('calendar')"><div class="appicon">▦</div><small>Calendar</small></button>
-  <button class="app" onclick="openPage('auraid')"><div class="appicon">A</div><small>AURA ID</small></button>
-  <button class="app" onclick="openPage('store')"><div class="appicon">△</div><small>Play Store</small></button>
-  <button class="app" onclick="openPage('music')"><div class="appicon">♫</div><small>Music</small></button>
-  <button class="app" onclick="openPage('clockpage')"><div class="appicon">◷</div><small>Clock</small></button>
-  <button class="app" onclick="openPage('about')"><div class="appicon">ⓘ</div><small>About</small></button>
+ <div class="group glass" style="padding:17px">
+  <b>Quick controls</b>
+  <div class="controlgrid" style="margin-top:15px">
+   <button class="tile glass" onclick="openPage('control')">◉ Control Center</button>
+   <button class="tile glass" onclick="openPage('notifications')">♧ Notifications</button>
+  </div>
  </div>
+ <h2>Applications</h2>
+ <div class="grid" id="appGrid"></div>
  <div class="dock glass">
-  <button onclick="openApp('Apps')">▦</button>
-  <button onclick="openPage('settings')">⚙</button>
-  <button onclick="openPage('auraid')">A</button>
-  <button onclick="openPage('browser')">◎</button>
+  <button onclick="openPage('apps')"><svg width="25" height="25"><use href="#i-home"/></svg></button>
+  <button onclick="openPage('settings')"><svg width="25" height="25"><use href="#i-settings"/></svg></button>
+  <button onclick="openPage('browser')"><svg width="25" height="25"><use href="#i-chrome"/></svg></button>
+  <button onclick="openPage('control')">☷</button>
  </div>
 </section>
 
-<section id="settings" class="page">
- <button class="back" onclick="home()">← Home</button>
+<section class="page" id="apps">
+ <button class="back" onclick="openPage('home')">← Home</button>
+ <h1>App Library</h1>
+ <input class="search" placeholder="Search applications..." oninput="searchApps(this.value)">
+ <div class="grid" id="allApps"></div>
+</section>
+
+<section class="page" id="settings">
+ <button class="back" onclick="openPage('home')">← Home</button>
  <h1>Settings</h1>
- <input class="search" id="settingSearch" placeholder="Search all settings..." oninput="filterSettings()">
-
- <div class="group glass">
-  <div class="item" onclick="openPage('auraid')">
-   <div class="itemleft"><div class="avatar" style="width:42px;height:42px;font-size:18px">A</div>
-   <div><b>AURA ID</b><small>Account, security and sync</small></div></div> ›
-  </div>
+ <div class="profile glass" onclick="openPage('auraid')">
+  <div class="avatar">A</div><h2>AURA ID</h2>
+  <p>Account setup coming soon</p>
+  <span class="muted">Manage your AURA account ›</span>
  </div>
-
+ <input class="search" id="settingsSearch" placeholder="Search settings..." oninput="filterSettings(this.value)">
  <div id="settingsList"></div>
 </section>
 
-<section id="auraid" class="page">
+<section class="page" id="control">
+ <button class="back" onclick="openPage('home')">← Home</button>
+ <h1>Control Center</h1>
+ <div class="controlgrid" id="controlTiles"></div>
+ <div class="sliderbox glass">☼ Brightness<input type="range" min="50" max="120" value="100" oninput="brightness(this.value)"></div>
+ <div class="sliderbox glass">◖ Volume (interface demo)<input type="range" min="0" max="100" value="60"></div>
+ <button class="btn" onclick="openPage('settings')">All Settings</button>
+</section>
+
+<section class="page" id="personal">
  <button class="back" onclick="openPage('settings')">← Settings</button>
- <h1>AURA ID</h1>
- <div class="profile glass">
-  <div class="avatar">A</div>
-  <h2 id="profileName">AURA User</h2>
-  <p>Your personal AURA account</p>
-  <input id="nameInput" type="text" placeholder="Your name">
-  <input id="emailInput" type="email" placeholder="Your email">
-  <button class="action" onclick="saveProfile()">Save profile</button>
+ <h1>Personalization</h1>
+ <h2>Wallpapers</h2>
+ <div class="wallpapers">
+  <button class="wall" style="background:linear-gradient(135deg,#243e72,#805b9c)" onclick="wall('#243e72','#805b9c')"></button>
+  <button class="wall" style="background:linear-gradient(135deg,#125e60,#253e72)" onclick="wall('#125e60','#253e72')"></button>
+  <button class="wall" style="background:linear-gradient(135deg,#793c63,#20294b)" onclick="wall('#793c63','#20294b')"></button>
+  <button class="wall" style="background:linear-gradient(135deg,#171923,#44485b)" onclick="wall('#171923','#44485b')"></button>
  </div>
  <div class="group glass">
-  <div class="item"><div><b>Account security</b><small>Profile protection (demo)</small></div>›</div>
-  <div class="item"><div><b>Connected devices</b><small>Manage your devices (demo)</small></div>›</div>
-  <div class="item"><div><b>Cloud sync</b><small>Sync preferences (demo)</small></div><span>Off</span></div>
-  <div class="item"><div><b>Privacy</b><small>Account privacy settings</small></div>›</div>
-  <div class="item"><div><b>Sign-in</b><small>Local profile only</small></div>›</div>
+  <div class="settingrow"><div>Glass transparency</div><input type="range" min="5" max="30" value="12" oninput="glassOpacity(this.value)"></div>
+  <div class="settingrow"><div>Blur strength</div><input type="range" min="5" max="50" value="30" oninput="glassBlur(this.value)"></div>
+  <div class="settingrow"><div>Accent colour</div><input type="color" value="#b9d4ff" oninput="document.documentElement.style.setProperty('--accent',this.value)"></div>
  </div>
 </section>
 
-<section id="browser" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>Browser</h1>
- <div class="glass widget">
-  <input id="weburl" type="text" placeholder="Search or enter website">
-  <button class="action" onclick="browse()">Open website</button>
- </div>
- <iframe id="webframe" style="width:100%;height:60vh;border:0;border-radius:20px;display:none"></iframe>
- <p>Some websites block embedding. Use Open website to visit them externally.</p>
+<section class="page" id="notifications">
+ <button class="back" onclick="openPage('home')">← Home</button>
+ <h1>Notifications</h1>
+ <div class="group glass"><div class="settingrow"><div><b>AURA OS</b><small>Welcome to AURA OS 1.0</small></div>Now</div></div>
+ <button class="btn" onclick="toast('Demo notifications cleared')">Clear notifications</button>
 </section>
 
-<section id="camera" class="page">
- <button class="back" onclick="stopCamera();home()">← Home</button>
- <h1>Camera</h1>
- <div class="glass widget">
-  <video id="cameraPreview" autoplay playsinline></video>
-  <button class="action" onclick="startCamera()">Allow camera</button>
-  <button class="action" onclick="takePhoto()">Take photo</button>
-  <canvas id="photoCanvas" style="width:100%"></canvas>
-  <p>Camera access requires your permission. Advanced camera modes need native development.</p>
- </div>
+<section class="page" id="auraid">
+ <button class="back" onclick="openPage('settings')">← Settings</button>
+ <h1>AURA ID</h1>
+ <div class="profile glass"><div class="avatar">A</div><h2>AURA ID</h2><p>Account service will be developed separately.</p></div>
 </section>
 
-<section id="calculator" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>Calculator</h1>
- <div class="glass widget">
-  <input id="calcInput" placeholder="Example: 20+30*2">
-  <button class="action" onclick="calculate()">Calculate</button>
-  <h2 id="calcResult">Result</h2>
+<section class="page" id="browser">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Browser</h1>
+ <div class="glass hero"><input class="field" id="url" placeholder="Enter website address"><button class="btn" onclick="browse()">Open website</button></div>
+</section>
+
+<section class="page" id="camera">
+ <button class="back" onclick="stopCamera();openPage('home')">← Home</button><h1>Camera</h1>
+ <div class="glass hero">
+  <video id="video" autoplay playsinline style="width:100%;border-radius:18px"></video>
+  <button class="btn" onclick="startCamera()">Allow camera</button>
+  <button class="btn" onclick="photo()">Capture</button>
+  <canvas id="canvas" style="width:100%"></canvas>
+  <p>Advanced portrait, night and slow-motion modes require native camera integration.</p>
  </div>
 </section>
 
-<section id="files" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>Files</h1>
- <div class="glass widget">AURA file manager preview
- <p>Native file access requires Android integration.</p>
- <input type="file" id="fileInput">
- <p id="fileName"></p>
+<section class="page" id="calculator">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Calculator</h1>
+ <div class="glass hero"><input class="field" id="calc" placeholder="Example: 20 + 30 * 2"><button class="btn" onclick="calculate()">Calculate</button><h2 id="answer"></h2></div>
+</section>
+
+<section class="page" id="store">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Google Play</h1>
+ <div class="glass hero">
+  <svg width="65" height="65"><use href="#i-play"/></svg>
+  <p>Google Play Store</p>
+  <button class="btn" onclick="window.open('https://play.google.com/store','_blank')">Open Google Play</button>
  </div>
 </section>
 
-<section id="calendar" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>Calendar</h1>
- <div class="glass widget"><h2 id="calendarDate"></h2>
- <input type="date" class="search" id="dateInput">
+<section class="page" id="files">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Files</h1>
+ <div class="glass hero"><input type="file" id="filePicker"><p id="fileInfo"></p></div>
+</section>
+
+<section class="page" id="media">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Music</h1>
+ <div class="glass hero"><input type="file" accept="audio/*" id="musicPicker"><audio id="player" controls style="width:100%;margin-top:20px"></audio></div>
+</section>
+
+<section class="page" id="calendar">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Calendar</h1><div class="glass hero" id="calendarDate"></div><input class="field" type="date">
+</section>
+
+<section class="page" id="clockapp">
+ <button class="back" onclick="openPage('home')">← Home</button><h1>Clock</h1><div class="glass hero bigtime" id="clock2"></div>
+</section>
+
+<section class="page" id="updates">
+ <button class="back" onclick="openPage('settings')">← Settings</button>
+ <h1>Software Update</h1>
+ <div class="glass hero">
+  <h2>AURA OS 1.0</h2><p id="updateStatus">Checking for updates...</p>
+  <div id="updateBanner" class="glass">
+   <b id="newVersion"></b><p id="updateNotes"></p>
+   <button class="btn" onclick="applyUpdate()">Install update</button>
+  </div>
+  <button class="btn" onclick="checkUpdate()">Check for updates</button>
+  <p class="muted">Updates are delivered through the official AURA OS website.</p>
  </div>
 </section>
 
-<section id="store" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>App Store</h1>
- <div class="glass widget">
- <p>Google Play Store</p>
- <button class="action" onclick="window.open('https://play.google.com/store','_blank')">Open Google Play</button>
- </div>
-</section>
-
-<section id="music" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>Music</h1>
- <div class="glass widget">
- <input type="file" accept="audio/*" id="audioFile">
- <audio id="audioPlayer" controls style="width:100%;margin-top:20px"></audio>
- </div>
-</section>
-
-<section id="clockpage" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>Clock</h1><div class="glass widget"><div class="clock" id="clock2"></div><p>Local device time</p></div>
-</section>
-
-<section id="about" class="page">
- <button class="back" onclick="home()">← Home</button>
- <h1>About AURA</h1>
- <div class="glass widget">
-  <h2>AURA OS</h2><p>Version 0.4 Liquid Glass</p>
-  <p>Open-source experimental interface.</p>
-  <p>Built for future native OS development.</p>
- </div>
+<section class="page" id="about">
+ <button class="back" onclick="openPage('settings')">← Settings</button>
+ <h1>About AURA OS</h1>
+ <div class="glass hero"><h2>AURA OS</h2><p>Version 1.0.0</p><p>Open-source web prototype</p><p>Built for future native Android development.</p></div>
 </section>
 
 </main>
 
-<script>
-const sections=['home','settings','auraid','browser','camera','calculator','files','calendar','store','music','clockpage','about'];
-function openPage(id){
- sections.forEach(x=>document.getElementById(x).classList.remove('active'));
- document.getElementById(id).classList.add('active');
-}
-function home(){openPage('home')}
-function openApp(name){home();}
+<nav>
+ <button onclick="openPage('home')"><svg width="22" height="22"><use href="#i-home"/></svg><span>Home</span></button>
+ <button onclick="openPage('apps')">▦<span>Apps</span></button>
+ <button onclick="openPage('control')">☷<span>Control</span></button>
+ <button onclick="openPage('settings')"><svg width="22" height="22"><use href="#i-settings"/></svg><span>Settings</span></button>
+</nav>
 
-function updateTime(){
- let d=new Date();
- let t=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+<div id="lock"><div>AURA OS</div><div><div class="bigtime" id="lockTime"></div><p id="lockDate"></p></div><button onclick="unlock()">Unlock</button></div>
+<div id="toast"></div>
+
+<script>
+const pages=['home','apps','settings','control','personal','notifications','auraid','browser','camera','calculator','store','files','media','calendar','clockapp','updates','about'];
+function openPage(id){
+ pages.forEach(p=>document.getElementById(p).classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+ if(id==='updates')checkUpdate();
+}
+function toast(s){
+ let t=document.getElementById('toast');t.textContent=s;t.style.display='block';
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300);
+}
+function updateClock(){
+ let d=new Date(),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  document.getElementById('clock').textContent=t;
  document.getElementById('clock2').textContent=t;
- document.getElementById('time').textContent=t;
- document.getElementById('date').textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+ document.getElementById('clockSmall').textContent=t;
+ document.getElementById('date').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
  document.getElementById('calendarDate').textContent=d.toDateString();
+ document.getElementById('lockTime').textContent=t;
+ document.getElementById('lockDate').textContent=d.toDateString();
 }
-updateTime();setInterval(updateTime,1000);
+updateClock();setInterval(updateClock,1000);
 
-const categories={
+const apps=[
+ ['Camera','camera','i-camera'],['Chrome','browser','i-chrome'],
+ ['Play Store','store','i-play'],['YouTube','browser','i-youtube'],
+ ['Maps','browser','i-maps'],['Gmail','browser','i-mail'],
+ ['Gallery','files','i-gallery'],['Phone','home','i-phone'],
+ ['Calendar','calendar','i-calendar'],['Music','media','i-music'],
+ ['Files','files','i-files'],['Clock','clockapp','i-clock'],
+ ['Settings','settings','i-settings'],['Calculator','calculator','i-settings'],
+ ['AURA ID','auraid','i-home'],['Updates','updates','i-battery']
+];
+function appButton(a){
+ let b=document.createElement('button');b.className='app';
+ b.innerHTML='<div class="appicon"><svg><use href="#'+a[2]+'"/></svg></div><small>'+a[0]+'</small>';
+ b.onclick=()=>openPage(a[1]);return b;
+}
+apps.slice(0,8).forEach(a=>document.getElementById('appGrid').appendChild(appButton(a)));
+apps.forEach(a=>document.getElementById('allApps').appendChild(appButton(a)));
+
+const settings={
 "Connectivity":[
-["Wi-Fi","Wireless network preferences","toggle"],
-["Bluetooth","Wireless device preferences","toggle"],
-["Airplane mode","Disable wireless connections (demo)","toggle"],
-["Mobile data","Mobile network preference (demo)","toggle"],
-["Hotspot","Personal hotspot (demo)","toggle"],
-["VPN","Virtual private network (demo)","toggle"],
-["NFC","Near-field communication (demo)","toggle"]
-],
-"Display & personalization":[
-["Dark mode","Appearance preference","toggle"],
-["Auto brightness","Automatic brightness (demo)","toggle"],
-["Always on display","Screen display (demo)","toggle"],
-["Reduce motion","Animation preference","toggle"],
-["Liquid glass","Glass interface effects","toggle"],
-["Transparency","Adjust glass transparency","range"],
-["Blur strength","Adjust background blur","range"],
-["Font size","Interface text size","range"],
-["Screen timeout","Screen timeout preference","select"]
-],
-"Sound & vibration":[
-["Touch sounds","Sound effects (demo)","toggle"],
-["Vibration","Haptic preference (demo)","toggle"],
-["Ringtone","Ringtone preference (demo)","select"],
-["Media volume","Media volume preference","range"],
-["Alarm volume","Alarm volume preference","range"]
-],
-"Privacy & security":[
-["Camera permission","Browser camera permission","toggle"],
-["Microphone permission","Browser microphone permission","toggle"],
-["Location permission","Location preference (demo)","toggle"],
-["Notifications","Notification preference","toggle"],
-["App permissions","Permission manager preview","select"],
-["Privacy dashboard","Privacy overview","select"],
-["Screen lock","Lock preference (demo)","select"],
-["Biometrics","Biometric security (demo)","select"]
-],
-"Battery & storage":[
-["Battery saver","Power preference (demo)","toggle"],
-["Battery percentage","Status display preference","toggle"],
-["Background apps","Background activity (demo)","select"],
-["Storage","Device storage overview (demo)","select"],
-["Memory","Memory information (demo)","select"]
-],
-"System":[
-["Language","System language preference","select"],
-["Date & time","Date and time preference","select"],
-["Keyboard","Input preference","select"],
-["Accessibility","Accessibility options preview","select"],
-["Gestures","Navigation preferences","select"],
-["System updates","Update information (demo)","select"],
-["Reset options","Reset preferences (demo)","select"],
-["About phone","Device information","select"]
-]
+["Wi-Fi","Wireless network preference","toggle"],["Bluetooth","Connected device preference","toggle"],["Mobile Data","Mobile network preference","toggle"],["Airplane Mode","Wireless connection preference","toggle"],["Hotspot","Personal hotspot preference","toggle"],["VPN","VPN configuration","open"],["SIM Cards","SIM management preview","open"],["NFC","Near-field communication","toggle"],["Private DNS","DNS configuration","open"],["Data Usage","Data usage overview","open"]],
+"Notifications":[
+["Notifications","Notification preferences","toggle"],["Lock Screen Notifications","Show notifications on lock screen","toggle"],["App Notifications","App notification preferences","open"],["Notification History","Notification history preview","open"],["Do Not Disturb","Quiet mode preference","toggle"],["Scheduled Summary","Notification schedule","open"],["Sounds","Notification sounds","open"]],
+"Display & Appearance":[
+["Dark Mode","Dark appearance preference","toggle"],["Auto Brightness","Automatic brightness preference","toggle"],["Brightness","Screen brightness preference","range"],["Text Size","Text scaling preference","range"],["Display Zoom","Display scaling preference","range"],["Refresh Rate","Refresh rate preference","open"],["Always On Display","Always on display preference","toggle"],["Screen Timeout","Screen timeout preference","open"],["Night Light","Warm display preference","toggle"],["Reduce Motion","Animation preference","toggle"],["Wallpaper","Customize wallpaper","personal"],["Liquid Glass","Glass appearance settings","personal"]],
+"Sound & Haptics":[
+["Ringtone","Ringtone preference","open"],["Notification Sound","Notification sound preference","open"],["Media Volume","Media volume preference","range"],["Alarm Volume","Alarm volume preference","range"],["Vibration","Vibration preference","toggle"],["Keyboard Sounds","Keyboard sound preference","toggle"],["Touch Sounds","Touch sound preference","toggle"],["System Haptics","Haptic feedback preference","toggle"]],
+"Privacy & Security":[
+["Location Services","Location access preference","toggle"],["Camera Access","Camera access preference","toggle"],["Microphone Access","Microphone access preference","toggle"],["Contacts Permission","Contacts permission preference","open"],["Photos Permission","Photo access preference","open"],["Tracking","Tracking preference","toggle"],["Privacy Dashboard","Privacy overview","open"],["App Permissions","Permission manager preview","open"],["Screen Lock","Lock preference","open"],["Biometrics","Biometric settings preview","open"],["Password Manager","Password settings preview","open"]],
+"Battery & Storage":[
+["Battery Saver","Power saving preference","toggle"],["Battery Percentage","Battery status display","toggle"],["Charging Information","Charging information preview","open"],["Background Activity","Background app preference","open"],["Storage","Storage information preview","open"],["Memory","Memory information preview","open"],["App Storage","Application storage preview","open"]],
+"Apps & Defaults":[
+["Installed Apps","Application manager preview","open"],["Default Apps","Default app preferences","open"],["App Cloning","App cloning preview","open"],["App Startup","Startup preferences","open"],["Unused Apps","Unused application preferences","open"]],
+"Accessibility":[
+["Voice Control","Voice control preview","toggle"],["Screen Reader","Screen reader preference","toggle"],["Magnification","Magnification preference","toggle"],["Color Correction","Color display preference","toggle"],["Captions","Caption preference","toggle"],["Mono Audio","Audio preference","toggle"],["Reduce Motion","Motion preference","toggle"]],
+"General & System":[
+["Language & Region","Language preference","open"],["Date & Time","Time and date preferences","open"],["Keyboard","Keyboard preferences","open"],["Gestures","Navigation preferences","open"],["Navigation Mode","Navigation preferences","open"],["Backup & Restore","Backup preferences preview","open"],["System Update","Check for AURA updates","updates"],["Developer Options","Developer options preview","open"],["Reset Options","Reset preferences preview","open"],["About Phone","Device information preview","about"]]
 };
 
-const list=document.getElementById('settingsList');
-let settingData=[];
-Object.entries(categories).forEach(([cat,items])=>{
- let group=document.createElement('div');
- group.className='group glass';
- let heading=document.createElement('h3');
- heading.textContent=cat;group.appendChild(heading);
+let settingsList=document.getElementById('settingsList');
+Object.entries(settings).forEach(([category,items])=>{
+ let group=document.createElement('div');group.className='group glass';
+ let h=document.createElement('h3');h.textContent=category;group.appendChild(h);
  items.forEach(([name,desc,type])=>{
-  let row=document.createElement('div');
-  row.className='item setting';
-  row.dataset.name=name.toLowerCase();
-  let left=document.createElement('div');left.className='itemleft';
-  let symbol=document.createElement('div');symbol.className='symbol';symbol.textContent='◈';
-  let text=document.createElement('div');
-  let b=document.createElement('b');b.textContent=name;
-  let small=document.createElement('small');small.textContent=desc;
-  text.append(b,small);left.append(symbol,text);row.appendChild(left);
+  let row=document.createElement('div');row.className='settingrow settingItem';row.dataset.name=(name+' '+desc).toLowerCase();
+  let left=document.createElement('div');left.className='settingleft';
+  let sym=document.createElement('div');sym.className='symbol';sym.innerHTML='<svg><use href="#i-settings"/></svg>';
+  let label=document.createElement('div');label.innerHTML='<b></b><small></small>';
+  label.querySelector('b').textContent=name;label.querySelector('small').textContent=desc;
+  left.append(sym,label);row.append(left);
   if(type==='toggle'){
-   let label=document.createElement('label');label.className='switch';
-   let input=document.createElement('input');input.type='checkbox';
-   input.checked=localStorage.getItem('aura-'+name)!=='false';
-   input.onchange=()=>localStorage.setItem('aura-'+name,input.checked);
-   let track=document.createElement('span');track.className='track';
-   label.append(input,track);row.appendChild(label);
+   let l=document.createElement('label');l.className='switch';
+   let i=document.createElement('input');i.type='checkbox';i.checked=localStorage.getItem('aura-'+name)==='true';
+   i.onchange=()=>{localStorage.setItem('aura-'+name,i.checked);toast(name+' preference saved')};
+   l.append(i,document.createElement('span'));l.lastChild.className='track';row.append(l);
   }else if(type==='range'){
-   let input=document.createElement('input');input.type='range';
-   input.className='range';input.min=0;input.max=100;input.value=localStorage.getItem('aura-'+name)||60;
-   input.oninput=()=>{
-    localStorage.setItem('aura-'+name,input.value);
-    if(name==='Transparency')document.querySelectorAll('.glass').forEach(e=>e.style.background=`rgba(255,255,255,${input.value/250})`);
-    if(name==='Blur strength')document.querySelectorAll('.glass').forEach(e=>e.style.backdropFilter=`blur(${input.value/2}px) saturate(180%)`);
-   };
-   row.appendChild(input);
+   let i=document.createElement('input');i.type='range';i.min=0;i.max=100;i.value=localStorage.getItem('aura-'+name)||60;
+   i.style.width='95px';i.oninput=()=>{localStorage.setItem('aura-'+name,i.value);if(name==='Brightness')brightness(i.value)};
+   row.append(i);
   }else{
-   let btn=document.createElement('button');btn.textContent='›';btn.style.background='none';btn.style.border='0';btn.style.fontSize='25px';
-   btn.onclick=()=>alert(name+' preferences: prototype setting. Native system integration comes later.');
-   row.appendChild(btn);
+   let b=document.createElement('button');b.className='btn';b.textContent='›';b.onclick=()=>type==='open'?toast(name+' is a preference preview'):openPage(type);
+   row.append(b);
   }
-  group.appendChild(row);
+  group.append(row);
  });
- list.appendChild(group);
+ settingsList.append(group);
 });
-function filterSettings(){
- let q=document.getElementById('settingSearch').value.toLowerCase();
- document.querySelectorAll('.setting').forEach(r=>r.style.display=r.dataset.name.includes(q)?'flex':'none');
- document.querySelectorAll('#settingsList .group').forEach(g=>{
-  g.style.display=[...g.querySelectorAll('.setting')].some(r=>r.style.display!=='none')?'block':'none';
- });
+function filterSettings(q){
+ q=q.toLowerCase();
+ document.querySelectorAll('.settingItem').forEach(r=>r.style.display=r.dataset.name.includes(q)?'flex':'none');
+ document.querySelectorAll('#settingsList .group').forEach(g=>g.style.display=[...g.querySelectorAll('.settingItem')].some(r=>r.style.display!=='none')?'block':'none');
 }
-
-function saveProfile(){
- localStorage.setItem('aura-name',document.getElementById('nameInput').value);
- localStorage.setItem('aura-email',document.getElementById('emailInput').value);
- document.getElementById('profileName').textContent=document.getElementById('nameInput').value||'AURA User';
- alert('Local profile saved!');
+const controls=['Wi-Fi','Bluetooth','Airplane Mode','Do Not Disturb','Battery Saver','Location'];
+controls.forEach(n=>{
+ let b=document.createElement('button');b.className='tile glass';
+ b.textContent=n;b.onclick=()=>{b.classList.toggle('active');toast(n+' preference changed (demo)')};
+ document.getElementById('controlTiles').append(b);
+});
+function brightness(v){document.body.style.filter='brightness('+Math.max(.5,v/100)+')'}
+function glassOpacity(v){document.documentElement.style.setProperty('--glass','rgba(255,255,255,'+(v/100)+')')}
+function glassBlur(v){document.documentElement.style.setProperty('--blur',v+'px')}
+function wall(a,b){
+ document.body.style.background='radial-gradient(ellipse at 15% 15%,'+a+',transparent 48%),radial-gradient(ellipse at 85% 80%,'+b+',transparent 48%),#101321';
+ toast('Wallpaper changed');
 }
-document.getElementById('nameInput').value=localStorage.getItem('aura-name')||'';
-document.getElementById('emailInput').value=localStorage.getItem('aura-email')||'';
-document.getElementById('profileName').textContent=localStorage.getItem('aura-name')||'AURA User';
-
 function browse(){
- let u=document.getElementById('weburl').value.trim();
+ let u=document.getElementById('url').value.trim();
  if(!u)return;
  if(!/^https?:\/\//i.test(u))u='https://'+u;
  window.open(u,'_blank');
 }
 function calculate(){
- try{
-  let s=document.getElementById('calcInput').value;
-  if(!/^[0-9+\-*/().%\s]+$/.test(s))throw Error();
-  document.getElementById('calcResult').textContent=Function('"use strict";return ('+s+')')();
- }catch(e){document.getElementById('calcResult').textContent='Invalid calculation'}
+ let s=document.getElementById('calc').value;
+ if(!/^[0-9+\-*/().%\s]+$/.test(s)){toast('Invalid expression');return}
+ try{document.getElementById('answer').textContent=Function('"use strict";return ('+s+')')()}catch(e){toast('Calculation error')}
 }
-
-let stream;
+let cameraStream;
 async function startCamera(){
  try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-  document.getElementById('cameraPreview').srcObject=stream;
- }catch(e){alert('Camera permission unavailable: '+e.message)}
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  document.getElementById('video').srcObject=cameraStream;
+ }catch(e){toast('Camera permission unavailable: '+e.message)}
 }
-function stopCamera(){
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
+function stopCamera(){if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+function photo(){
+ let v=document.getElementById('video'),c=document.getElementById('canvas');
+ if(!v.videoWidth){toast('Start camera first');return}
+ c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
 }
-function takePhoto(){
- let v=document.getElementById('cameraPreview');
- if(!v.videoWidth){alert('Start camera first');return}
- let c=document.getElementById('photoCanvas');
- c.width=v.videoWidth;c.height=v.videoHeight;
- c.getContext('2d').drawImage(v,0,0);
+document.getElementById('filePicker').onchange=e=>toast(e.target.files[0]?.name||'');
+document.getElementById('musicPicker').onchange=e=>{let f=e.target.files[0];if(f)document.getElementById('player').src=URL.createObjectURL(f)};
+function lock(){document.getElementById('lock').style.display='flex'}
+function unlock(){document.getElementById('lock').style.display='none'}
+
+const CURRENT_VERSION='1.0.0';
+const VERSION_URL='https://raw.githubusercontent.com/ahmedfarazmangrio-jpg/aura-os/main/version.json';
+let availableUpdate=null;
+async function checkUpdate(){
+ let status=document.getElementById('updateStatus');
+ status.textContent='Checking official update information...';
+ try{
+  let r=await fetch(VERSION_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error('Version file unavailable');
+  let data=await r.json();
+  if(compareVersions(data.version,CURRENT_VERSION)>0){
+   availableUpdate=data;
+   document.getElementById('newVersion').textContent='AURA OS '+data.version+' is available';
+   document.getElementById('updateNotes').textContent=data.notes||'New improvements available.';
+   document.getElementById('updateBanner').style.display='block';
+   status.textContent='New version available!';
+  }else{
+   document.getElementById('updateBanner').style.display='none';
+   status.textContent='You are using the latest version.';
+  }
+ }catch(e){
+  status.textContent='Could not check updates. Try again later.';
+ }
 }
-document.getElementById('fileInput').onchange=e=>{
- document.getElementById('fileName').textContent=e.target.files[0]?.name||'';
-};
-document.getElementById('audioFile').onchange=e=>{
- let f=e.target.files[0];if(f)document.getElementById('audioPlayer').src=URL.createObjectURL(f);
-};
+function compareVersions(a,b){
+ let x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
+ for(let i=0;i<Math.max(x.length,y.length);i++){
+  if((x[i]||0)>(y[i]||0))return 1;
+  if((x[i]||0)<(y[i]||0))return -1;
+ }
+ return 0;
+}
+function applyUpdate(){
+ if(!availableUpdate)return;
+ if(availableUpdate.url)window.open(availableUpdate.url,'_blank');
+ else{toast('Open AURA OS website and refresh to receive the published update');}
+}
+checkUpdate();
 </script>
 </body>
 </html>
