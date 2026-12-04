@@ -1,502 +1,151 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101321">
-<title>AURA OS 1.0</title>
+<meta name="theme-color" content="#111522">
+<title>AURA OS 1.1 — Liquid Glass</title>
 <style>
-:root{
- --bg:#101321;--glass:rgba(255,255,255,.12);
- --edge:rgba(255,255,255,.25);--blur:30px;
- --accent:#b9d4ff;--text:white;
-}
-*{box-sizing:border-box}
-body{
- margin:0;color:var(--text);font-family:system-ui,Arial;
- min-height:100dvh;
- background:radial-gradient(ellipse at 15% 15%,#506a9c 0%,transparent 48%),
- radial-gradient(ellipse at 85% 80%,#80518b 0%,transparent 48%),
- var(--bg);
- background-attachment:fixed;
-}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-.glass{
- background:var(--glass);border:1px solid var(--edge);
- backdrop-filter:blur(var(--blur)) saturate(190%);
- -webkit-backdrop-filter:blur(var(--blur)) saturate(190%);
- box-shadow:inset 0 1px 1px #ffffff35,0 12px 35px #0003;
- border-radius:25px;
-}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px 22px;position:sticky;top:0;z-index:4;
- background:#11142130;backdrop-filter:blur(20px);
-}
-.brand{font-weight:750;letter-spacing:4px}
-#clockSmall{font-size:13px}
-main{max-width:650px;margin:auto;padding:15px 20px 100px}
-.page{display:none;animation:enter .25s ease}
-.page.active{display:block}
-@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-h1{font-size:34px;font-weight:550;letter-spacing:-1px;margin:20px 0}
-h2{font-size:21px;font-weight:550}
-p,.muted{color:#d0d2df}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
-.btn{
- border:1px solid #ffffff40;background:#ffffff19;
- padding:12px 16px;border-radius:15px;
-}
-.hero{padding:25px;margin:18px 0}
-.bigtime{font-size:67px;font-weight:220;letter-spacing:-4px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin:28px 0}
-.app{background:none;border:0;text-align:center;min-width:0}
-.appicon{
- width:59px;height:59px;margin:0 auto 8px;border-radius:20px;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#ffffff70,#ffffff12);
- border:1px solid #ffffff60;
- box-shadow:inset 0 1px 3px #fff7,0 8px 20px #0003;
-}
-.appicon svg{width:29px;height:29px;fill:none;stroke:white;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.app small{font-size:11px}
-.dock{display:flex;justify-content:space-around;padding:14px;margin-top:25px}
-.dock button{background:none;border:0;font-size:23px}
-.back{background:none;border:0;padding:12px 0;font-size:16px}
-.search,.field{
- width:100%;padding:14px;border:1px solid #ffffff35;
- border-radius:14px;background:#ffffff16;color:white;
- outline:none;margin:8px 0;
-}
-.group{margin:17px 0;overflow:hidden}
-.group h3{padding:12px 15px 3px;font-size:12px;color:#c5c9dd;text-transform:uppercase;letter-spacing:1px}
-.settingrow{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;padding:14px 13px;border-bottom:1px solid #ffffff17;
- min-height:65px;
-}
-.settingrow:last-child{border:0}
-.settingleft{display:flex;align-items:center;gap:12px;min-width:0}
-.symbol{
- width:38px;height:38px;flex-shrink:0;border-radius:13px;
- display:grid;place-items:center;background:#ffffff1e;
-}
-.symbol svg{width:21px;height:21px;fill:none;stroke:white;stroke-width:1.7}
-.settingrow b{font-size:14px;font-weight:550}
-.settingrow small{display:block;font-size:11px;color:#c4c6d5;margin-top:3px}
-.switch{width:44px;height:25px;position:relative;flex-shrink:0}
-.switch input{display:none}
-.track{position:absolute;inset:0;background:#777;border-radius:30px}
-.track:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
-.switch input:checked+.track{background:#51b99a}
-.switch input:checked+.track:after{transform:translateX(19px)}
-.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{padding:20px;text-align:left;min-height:85px}
-.tile.active{background:#a6c5ff45}
-input[type=range]{width:100%;accent-color:#c7d9ff}
-.sliderbox{padding:16px;margin:12px 0}
-.profile{text-align:center;padding:24px}
-.avatar{
- width:85px;height:85px;border-radius:50%;margin:auto;
- display:grid;place-items:center;font-size:30px;
- background:linear-gradient(135deg,#d2e3ff,#8c72c3);color:#28243e;
-}
-.wallpapers{display:flex;gap:12px;flex-wrap:wrap}
-.wall{width:65px;height:65px;border:1px solid white;border-radius:18px}
-#toast{
- position:fixed;bottom:95px;left:50%;transform:translateX(-50%);
- background:#252b40;padding:12px 18px;border-radius:20px;
- z-index:20;display:none;max-width:90%;font-size:13px;
-}
-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:5;
- padding:10px max(15px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));
- background:#15192a88;backdrop-filter:blur(25px);
- display:flex;justify-content:space-around;
- border-top:1px solid #ffffff20;
-}
-nav button{background:none;border:0;font-size:21px;opacity:.85}
-nav button span{display:block;font-size:9px;margin-top:4px}
-#lock{
- position:fixed;inset:0;z-index:15;display:none;
- background:linear-gradient(145deg,#283f6d,#171629,#694b7e);
- text-align:center;padding:60px 20px;
- flex-direction:column;justify-content:space-between;
-}
-#lock .bigtime{font-size:80px}
-#lock button{padding:15px 30px;border-radius:30px;background:#ffffff30;border:1px solid white}
-#updateBanner{padding:15px;margin:15px 0;display:none}
-select{background:#292e44;border:1px solid #ffffff40;padding:8px;border-radius:10px}
-@media(max-width:380px){.grid{gap:15px 5px}.appicon{width:54px;height:54px}}
+:root{color-scheme:dark;--bg:#101522;--text:#f7f8ff;--muted:#b8bfd2;--glass:rgba(255,255,255,.105);--edge:rgba(255,255,255,.19);--accent:#b9d4ff;--blur:28px;--radius:25px;--wall1:#526c9e;--wall2:#82588f}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100dvh;color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(ellipse at 12% 12%,var(--wall1),transparent 46%),radial-gradient(ellipse at 88% 82%,var(--wall2),transparent 48%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(var(--blur)) saturate(175%);-webkit-backdrop-filter:blur(var(--blur)) saturate(175%);box-shadow:inset 0 1px 1px #ffffff25,0 16px 42px #0003;border-radius:var(--radius)}
+header{height:64px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#10152280;backdrop-filter:blur(24px);border-bottom:1px solid #ffffff13}
+.brand{font-weight:800;letter-spacing:.32em;font-size:15px}.status{display:flex;align-items:center;gap:10px;color:#e7ebf7;font-size:12px}.status button{border:0;background:transparent;padding:5px}
+main{width:min(720px,100%);margin:auto;padding:20px 18px 112px}.page{display:none;animation:appear .22s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.045em;font-weight:650;margin:15px 0 20px}h2{font-size:20px;margin:0 0 10px;font-weight:650;letter-spacing:-.02em}h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0;padding:15px 16px 7px}p{color:#d4d9e8}.muted,.sub{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.2em;color:#d5def4;text-transform:uppercase}
+.hero{padding:23px;margin:15px 0}.bigtime{font-size:clamp(58px,15vw,84px);font-weight:230;letter-spacing:-.075em;line-height:1}.hero-meta{font-size:12px;color:#d2d9ec;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px;margin:22px 0}.app{border:0;background:transparent;text-align:center;padding:0;min-width:0;color:white}.app-icon{width:62px;height:62px;margin:0 auto 8px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff62,#ffffff12);border:1px solid #ffffff59;box-shadow:inset 0 1px 2px #fff8,0 10px 24px #0004;transition:transform .18s,filter .18s}.app:active .app-icon{transform:scale(.92)}.app-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.app small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock{display:flex;justify-content:space-around;align-items:center;padding:13px;margin-top:25px}.dock button{width:46px;height:46px;border:1px solid #ffffff25;border-radius:16px;background:#ffffff13;display:grid;place-items:center}.dock svg{width:23px;height:23px}
+.btn,.icon-btn{border:1px solid #ffffff32;background:#ffffff16;border-radius:14px;padding:11px 15px}.btn.primary{background:linear-gradient(135deg,#d7e6ff,#9ebbe9);color:#182239;border-color:#ffffff75;font-weight:700}.btn.danger{border-color:#ff9b9b55;background:#ff68681a}.btn:active{transform:scale(.98)}.icon-btn{padding:8px 11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-bottom:1px solid #ffffff13;min-height:66px}.row:last-child{border-bottom:0}.row-main{display:flex;align-items:center;gap:12px;min-width:0}.row-main>div:last-child{min-width:0}.row b{font-size:14px;font-weight:620}.row small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.symbol{width:39px;height:39px;flex:0 0 39px;border-radius:14px;background:#ffffff19;display:grid;place-items:center;color:#edf3ff}.symbol svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.group{margin:14px 0;overflow:hidden}.switch{position:relative;width:46px;height:27px;flex:0 0 46px}.switch input{position:absolute;opacity:0;width:1px;height:1px}.switch span{position:absolute;inset:0;background:#777;border-radius:30px;transition:.2s}.switch span:after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 4px #0005}.switch input:checked+span{background:#53b994}.switch input:checked+span:after{transform:translateX(19px)}
+.search,.field,select{width:100%;padding:13px 14px;border:1px solid #ffffff2e;border-radius:14px;background:#ffffff12;color:white;outline:none;margin:7px 0}.field::placeholder,.search::placeholder{color:#c0c7d8}.setting-category{margin:12px 0;overflow:hidden}.category-head{display:flex;align-items:center;gap:12px;padding:15px}.category-head .symbol{width:43px;height:43px}.category-head b{display:block}.category-head small{color:var(--muted);font-size:11px}.category-head .chev{margin-left:auto;color:#cbd4e7;font-size:22px}.detail-head{display:flex;align-items:center;gap:12px;margin:4px 0 18px}.back{border:0;background:transparent;padding:9px 0;color:#e4ebfb;font-size:14px}.detail-head h1{font-size:30px;margin:5px 0}.detail-card{padding:18px;margin:12px 0}.detail-card p{font-size:13px;line-height:1.6}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:90px;text-align:left;padding:17px;border-radius:20px;border:1px solid #ffffff26;background:#ffffff13}.tile.active{background:#a9c9ff42;border-color:#c8dcff80}.tile b{display:block;margin-top:10px;font-size:13px}.slider-card{padding:16px;margin:12px 0}.slider-card input{width:100%;accent-color:#c7dcff;margin-top:12px}input[type=range]{accent-color:var(--accent)}
+.profile{text-align:center;padding:24px}.avatar{width:76px;height:76px;border-radius:25px;margin:0 auto 12px;display:grid;place-items:center;font-size:31px;font-weight:750;color:#25304a;background:linear-gradient(135deg,#e1edff,#9c9bd8);box-shadow:0 10px 30px #0003}.wallpapers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.wall{height:68px;border:1px solid #ffffff65;border-radius:17px}.notice{padding:14px 16px;border:1px solid #a9c9ff40;background:#9dbdf21b;border-radius:16px;color:#e6efff;font-size:12px;line-height:1.5;margin:12px 0}.notice.warn{border-color:#ffc77a55;background:#ffbd6817}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#ffffff1c;color:#dce7ff}
+nav{position:fixed;z-index:12;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#121827b8;backdrop-filter:blur(28px);border-top:1px solid #ffffff20}nav button{border:0;background:transparent;color:#e8edfa;opacity:.75;min-width:55px;padding:4px}nav button.active{opacity:1;color:var(--accent)}nav svg{width:21px;height:21px}nav span{display:block;font-size:9px;margin-top:2px}
+#toast{position:fixed;z-index:30;bottom:100px;left:50%;transform:translateX(-50%);max-width:90%;padding:12px 17px;background:#252d42;border:1px solid #ffffff25;border-radius:22px;display:none;font-size:12px;box-shadow:0 10px 30px #0005}
+#lock{position:fixed;inset:0;z-index:25;display:none;flex-direction:column;justify-content:space-between;text-align:center;padding:60px 20px;background:linear-gradient(145deg,#263e69,#171629,#694b7e)}#lock .bigtime{font-size:82px}#lock button{align-self:center;border:1px solid white;background:#ffffff24;border-radius:30px;padding:14px 32px}
+.modal{position:fixed;inset:0;z-index:22;background:#05081299;display:none;align-items:flex-end;justify-content:center;padding:15px}.modal.open{display:flex}.sheet{width:min(560px,100%);padding:22px;border-radius:25px 25px 20px 20px;background:#20283b;border:1px solid #ffffff30;box-shadow:0 20px 70px #0008}.sheet h2{margin-bottom:8px}.sheet-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+@media(min-width:700px){main{padding-top:28px}.grid{gap:24px 15px}.app-icon{width:68px;height:68px}}
+@media(max-width:370px){main{padding-left:13px;padding-right:13px}.grid{gap:16px 5px}.app-icon{width:55px;height:55px;border-radius:18px}}
 </style>
 </head>
 <body>
-
-<!-- ORIGINAL VECTOR ICON LIBRARY -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
-<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
-<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6v-2h.5A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.5 1h.1v2h-.1a1.7 1.7 0 0 0-1.5 2z"/></symbol>
-<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="14" r="4"/></symbol>
-<symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M2 8h12M8 22l6-10"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="#34d399" stroke="none"/><path d="m5 3 12 9-12 9" stroke="#a8c7fa"/></symbol>
-<symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="white"/></symbol>
-<symbol id="i-maps" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/><circle cx="12" cy="10" r="2"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
-<symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 6-6 4 4 3-3 4 5"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2z"/></symbol>
-<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
-<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
-<symbol id="i-files" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-<symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></symbol>
-<symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 10v5M11 9l-3 4h4l-1 3 4-5h-4z"/></symbol>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L13.5 2h-4L9 5a8 8 0 0 0-2.6 1.5L4 5.5 2 9l2 1.5a7.5 7.5 0 0 0 0 3L2 15l2 3.5 2.4-1A8 8 0 0 0 9 19l.5 3h4l.5-3a8 8 0 0 0 2.6-1.5l2.4 1L21 15z"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="14" r="4"/></symbol>
+<symbol id="browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a16 16 0 0 1 0 20M12 2a16 16 0 0 0 0 20"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 6-6 4 4 3-3 4 5"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2z"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></symbol>
+<symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="7" width="19" height="11" rx="2"/><path d="M22 10v5M11 9l-3 4h4l-1 3 4-5h-4z"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 3a4 4 0 0 1 6 0M12 19h.01"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="display" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5m0 0-7 5m7-5 7 5"/></symbol>
+<symbol id="update" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9h.01"/></symbol>
 </svg>
-
-<header><span class="brand">AURA</span><span id="clockSmall">12:00</span><button class="btn" onclick="openPage('control')">☷</button></header>
-
+<header><div class="brand">AURA</div><div class="status"><span id="statusTime">--:--</span><span>●</span><button aria-label="Control center" onclick="showPage('control')">☷</button></div></header>
 <main>
 <section class="page active" id="home">
- <p class="muted">YOUR PERSONAL SPACE</p>
- <h1>Good day.</h1>
- <div class="hero glass">
-  <div class="bigtime" id="clock">12:00</div>
-  <p id="date"></p>
-  <span class="muted">AURA OS 1.0 · Liquid Glass</span>
- </div>
- <div class="group glass" style="padding:17px">
-  <b>Quick controls</b>
-  <div class="controlgrid" style="margin-top:15px">
-   <button class="tile glass" onclick="openPage('control')">◉ Control Center</button>
-   <button class="tile glass" onclick="openPage('notifications')">♧ Notifications</button>
-  </div>
- </div>
- <h2>Applications</h2>
- <div class="grid" id="appGrid"></div>
- <div class="dock glass">
-  <button onclick="openPage('apps')"><svg width="25" height="25"><use href="#i-home"/></svg></button>
-  <button onclick="openPage('settings')"><svg width="25" height="25"><use href="#i-settings"/></svg></button>
-  <button onclick="openPage('browser')"><svg width="25" height="25"><use href="#i-chrome"/></svg></button>
-  <button onclick="openPage('control')">☷</button>
- </div>
+ <div class="eyebrow">Your personal space</div><h1>Good day.</h1>
+ <div class="hero glass"><div class="bigtime" id="homeTime">--:--</div><p id="homeDate"></p><div class="hero-meta">AURA OS 1.1 · LIQUID GLASS</div></div>
+ <div class="group glass"><h3>Quick access</h3><div class="row" onclick="showPage('control')" role="button"><div class="row-main"><span class="symbol"><svg><use href="#wifi"/></svg></span><div><b>Control Center</b><small>Quick preferences and appearance</small></div></div><span>›</span></div><div class="row" onclick="showPage('notifications')" role="button"><div class="row-main"><span class="symbol"><svg><use href="#info"/></svg></span><div><b>Notifications</b><small>Activity and system notices</small></div></div><span>›</span></div></div>
+ <h2>Applications</h2><div class="grid" id="homeApps"></div>
+ <div class="dock glass"><button onclick="showPage('apps')" aria-label="Apps"><svg><use href="#home"/></svg></button><button onclick="showPage('settings')" aria-label="Settings"><svg><use href="#settings"/></svg></button><button onclick="showPage('browser')" aria-label="Browser"><svg><use href="#browser"/></svg></button><button onclick="showPage('control')" aria-label="Control"><svg><use href="#wifi"/></svg></button></div>
 </section>
-
-<section class="page" id="apps">
- <button class="back" onclick="openPage('home')">← Home</button>
- <h1>App Library</h1>
- <input class="search" placeholder="Search applications..." oninput="searchApps(this.value)">
- <div class="grid" id="allApps"></div>
+<section class="page" id="apps"><button class="back" onclick="showPage('home')">← Home</button><h1>App Library</h1><input class="search" id="appSearch" placeholder="Search applications" oninput="renderApps(this.value)"><div class="grid" id="allApps"></div></section>
+<section class="page" id="settings"><button class="back" onclick="showPage('home')">← Home</button><h1>Settings</h1>
+ <div class="profile glass" onclick="showPage('auraid')"><div class="avatar">A</div><h2>AURA ID</h2><p id="accountSummary">Create or manage your AURA account</p><span class="pill">Account & devices　›</span></div>
+ <input class="search" id="settingsSearch" placeholder="Search settings" oninput="renderCategories(this.value)">
+ <div id="categories"></div>
 </section>
-
-<section class="page" id="settings">
- <button class="back" onclick="openPage('home')">← Home</button>
- <h1>Settings</h1>
- <div class="profile glass" onclick="openPage('auraid')">
-  <div class="avatar">A</div><h2>AURA ID</h2>
-  <p>Account setup coming soon</p>
-  <span class="muted">Manage your AURA account ›</span>
- </div>
- <input class="search" id="settingsSearch" placeholder="Search settings..." oninput="filterSettings(this.value)">
- <div id="settingsList"></div>
-</section>
-
-<section class="page" id="control">
- <button class="back" onclick="openPage('home')">← Home</button>
- <h1>Control Center</h1>
- <div class="controlgrid" id="controlTiles"></div>
- <div class="sliderbox glass">☼ Brightness<input type="range" min="50" max="120" value="100" oninput="brightness(this.value)"></div>
- <div class="sliderbox glass">◖ Volume (interface demo)<input type="range" min="0" max="100" value="60"></div>
- <button class="btn" onclick="openPage('settings')">All Settings</button>
-</section>
-
-<section class="page" id="personal">
- <button class="back" onclick="openPage('settings')">← Settings</button>
- <h1>Personalization</h1>
- <h2>Wallpapers</h2>
- <div class="wallpapers">
-  <button class="wall" style="background:linear-gradient(135deg,#243e72,#805b9c)" onclick="wall('#243e72','#805b9c')"></button>
-  <button class="wall" style="background:linear-gradient(135deg,#125e60,#253e72)" onclick="wall('#125e60','#253e72')"></button>
-  <button class="wall" style="background:linear-gradient(135deg,#793c63,#20294b)" onclick="wall('#793c63','#20294b')"></button>
-  <button class="wall" style="background:linear-gradient(135deg,#171923,#44485b)" onclick="wall('#171923','#44485b')"></button>
- </div>
- <div class="group glass">
-  <div class="settingrow"><div>Glass transparency</div><input type="range" min="5" max="30" value="12" oninput="glassOpacity(this.value)"></div>
-  <div class="settingrow"><div>Blur strength</div><input type="range" min="5" max="50" value="30" oninput="glassBlur(this.value)"></div>
-  <div class="settingrow"><div>Accent colour</div><input type="color" value="#b9d4ff" oninput="document.documentElement.style.setProperty('--accent',this.value)"></div>
- </div>
-</section>
-
-<section class="page" id="notifications">
- <button class="back" onclick="openPage('home')">← Home</button>
- <h1>Notifications</h1>
- <div class="group glass"><div class="settingrow"><div><b>AURA OS</b><small>Welcome to AURA OS 1.0</small></div>Now</div></div>
- <button class="btn" onclick="toast('Demo notifications cleared')">Clear notifications</button>
-</section>
-
-<section class="page" id="auraid">
- <button class="back" onclick="openPage('settings')">← Settings</button>
- <h1>AURA ID</h1>
- <div class="profile glass"><div class="avatar">A</div><h2>AURA ID</h2><p>Account service will be developed separately.</p></div>
-</section>
-
-<section class="page" id="browser">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Browser</h1>
- <div class="glass hero"><input class="field" id="url" placeholder="Enter website address"><button class="btn" onclick="browse()">Open website</button></div>
-</section>
-
-<section class="page" id="camera">
- <button class="back" onclick="stopCamera();openPage('home')">← Home</button><h1>Camera</h1>
- <div class="glass hero">
-  <video id="video" autoplay playsinline style="width:100%;border-radius:18px"></video>
-  <button class="btn" onclick="startCamera()">Allow camera</button>
-  <button class="btn" onclick="photo()">Capture</button>
-  <canvas id="canvas" style="width:100%"></canvas>
-  <p>Advanced portrait, night and slow-motion modes require native camera integration.</p>
- </div>
-</section>
-
-<section class="page" id="calculator">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Calculator</h1>
- <div class="glass hero"><input class="field" id="calc" placeholder="Example: 20 + 30 * 2"><button class="btn" onclick="calculate()">Calculate</button><h2 id="answer"></h2></div>
-</section>
-
-<section class="page" id="store">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Google Play</h1>
- <div class="glass hero">
-  <svg width="65" height="65"><use href="#i-play"/></svg>
-  <p>Google Play Store</p>
-  <button class="btn" onclick="window.open('https://play.google.com/store','_blank')">Open Google Play</button>
- </div>
-</section>
-
-<section class="page" id="files">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Files</h1>
- <div class="glass hero"><input type="file" id="filePicker"><p id="fileInfo"></p></div>
-</section>
-
-<section class="page" id="media">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Music</h1>
- <div class="glass hero"><input type="file" accept="audio/*" id="musicPicker"><audio id="player" controls style="width:100%;margin-top:20px"></audio></div>
-</section>
-
-<section class="page" id="calendar">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Calendar</h1><div class="glass hero" id="calendarDate"></div><input class="field" type="date">
-</section>
-
-<section class="page" id="clockapp">
- <button class="back" onclick="openPage('home')">← Home</button><h1>Clock</h1><div class="glass hero bigtime" id="clock2"></div>
-</section>
-
-<section class="page" id="updates">
- <button class="back" onclick="openPage('settings')">← Settings</button>
- <h1>Software Update</h1>
- <div class="glass hero">
-  <h2>AURA OS 1.0</h2><p id="updateStatus">Checking for updates...</p>
-  <div id="updateBanner" class="glass">
-   <b id="newVersion"></b><p id="updateNotes"></p>
-   <button class="btn" onclick="applyUpdate()">Install update</button>
-  </div>
-  <button class="btn" onclick="checkUpdate()">Check for updates</button>
-  <p class="muted">Updates are delivered through the official AURA OS website.</p>
- </div>
-</section>
-
-<section class="page" id="about">
- <button class="back" onclick="openPage('settings')">← Settings</button>
- <h1>About AURA OS</h1>
- <div class="glass hero"><h2>AURA OS</h2><p>Version 1.0.0</p><p>Open-source web prototype</p><p>Built for future native Android development.</p></div>
-</section>
-
+<section class="page" id="settingDetail"><div class="detail-head"><button class="back" onclick="showPage('settings')">← Settings</button></div><h1 id="detailTitle">Setting</h1><p class="sub" id="detailDescription"></p><div id="detailContent"></div></section>
+<section class="page" id="control"><button class="back" onclick="showPage('home')">← Home</button><h1>Control Center</h1><div class="control-grid" id="controlTiles"></div><div class="slider-card glass"><b>Interface brightness</b><input type="range" min="55" max="120" value="100" id="brightnessRange"></div><div class="slider-card glass"><b>Glass blur</b><input type="range" min="8" max="45" value="28" id="blurRange"></div><button class="btn" onclick="showPage('settings')">All Settings</button></section>
+<section class="page" id="personal"><button class="back" onclick="showPage('settings')">← Settings</button><h1>Personalization</h1><div class="detail-card glass"><h2>Wallpapers</h2><p>Choose an AURA background.</p><div class="wallpapers"><button class="wall" style="background:linear-gradient(135deg,#526c9e,#82588f)" onclick="setWall('#526c9e','#82588f')"></button><button class="wall" style="background:linear-gradient(135deg,#126c70,#263e72)" onclick="setWall('#126c70','#263e72')"></button><button class="wall" style="background:linear-gradient(135deg,#793c63,#20294b)" onclick="setWall('#793c63','#20294b')"></button><button class="wall" style="background:linear-gradient(135deg,#171923,#44485b)" onclick="setWall('#171923','#44485b')"></button></div></div><div class="detail-card glass"><label>Glass transparency <input id="opacityRange" type="range" min="5" max="24" value="10"></label><br><label>Glass blur <input id="personalBlur" type="range" min="8" max="45" value="28"></label><br><label>Accent colour <input id="accentColor" type="color" value="#b9d4ff"></label></div></section>
+<section class="page" id="notifications"><button class="back" onclick="showPage('home')">← Home</button><h1>Notifications</h1><div id="noticeList" class="group glass"></div><button class="btn" onclick="clearNotices()">Clear notifications</button></section>
+<section class="page" id="auraid"><button class="back" onclick="showPage('settings')">← Settings</button><h1>AURA ID</h1><div class="profile glass"><div class="avatar">A</div><h2 id="idHeading">Your AURA ID</h2><p id="idSub">One account for your AURA experience.</p></div><div class="notice warn">Account demo: this prototype stores a profile only on this browser. It is not a secure online account yet. Do not use a real password here.</div><div class="detail-card glass" id="idForm"><label>Display name<input class="field" id="idName" placeholder="Your name"></label><label>Email (optional)<input class="field" id="idEmail" type="email" placeholder="you@example.com"></label><label>AURA username<input class="field" id="idUsername" placeholder="yourname"></label><button class="btn primary" onclick="saveAuraProfile()">Save local profile</button><button class="btn danger" onclick="deleteAuraProfile()">Clear local profile</button></div></section>
+<section class="page" id="browser"><button class="back" onclick="showPage('home')">← Home</button><h1>Browser</h1><div class="hero glass"><p>Open a website in your browser.</p><input class="field" id="urlInput" placeholder="example.com"><button class="btn primary" onclick="openWebsite()">Open website</button></div></section>
+<section class="page" id="camera"><button class="back" onclick="stopCamera();showPage('home')">← Home</button><h1>Camera</h1><div class="hero glass"><video id="cameraVideo" autoplay playsinline style="width:100%;border-radius:18px;background:#090d18"></video><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" onclick="startCamera()">Start camera</button><button class="btn" onclick="capturePhoto()">Capture</button></div><canvas id="cameraCanvas" style="width:100%;margin-top:10px;border-radius:12px"></canvas><p class="sub">Uses browser camera permission. Advanced camera modes require native Android integration.</p></div></section>
+<section class="page" id="calculator"><button class="back" onclick="showPage('home')">← Home</button><h1>Calculator</h1><div class="hero glass"><input class="field" id="calcInput" inputmode="decimal" placeholder="Example: (20 + 30) × 2"><button class="btn primary" onclick="calculate()">Calculate</button><h2 id="calcResult"></h2><p class="sub">Supports basic arithmetic, parentheses and percentages.</p></div></section>
+<section class="page" id="store"><button class="back" onclick="showPage('home')">← Home</button><h1>App Store</h1><div class="hero glass"><span class="symbol"><svg><use href="#store"/></svg></span><h2>Google Play</h2><p>Opens the official Google Play website. This is not the native Play Store app.</p><button class="btn primary" onclick="window.open('https://play.google.com/store','_blank','noopener')">Open Google Play</button></div></section>
+<section class="page" id="files"><button class="back" onclick="showPage('home')">← Home</button><h1>Files</h1><div class="hero glass"><p>Select a file to view its name and size. This does not browse the whole phone storage.</p><input type="file" id="filePicker"><p id="fileInfo" class="sub"></p></div></section>
+<section class="page" id="media"><button class="back" onclick="showPage('home')">← Home</button><h1>Music</h1><div class="hero glass"><input type="file" accept="audio/*" id="musicPicker"><audio id="audioPlayer" controls style="width:100%;margin-top:20px"></audio></div></section>
+<section class="page" id="calendar"><button class="back" onclick="showPage('home')">← Home</button><h1>Calendar</h1><div class="hero glass"><h2 id="calendarToday"></h2><input class="field" type="date" id="calendarDate"></div></section>
+<section class="page" id="clockapp"><button class="back" onclick="showPage('home')">← Home</button><h1>Clock</h1><div class="hero glass"><div class="bigtime" id="clockTime"></div><p id="clockFullDate"></p></div></section>
+<section class="page" id="updates"><button class="back" onclick="showPage('settings')">← Settings</button><h1>Software Update</h1><div class="hero glass"><span class="pill">Web prototype updater</span><h2>AURA OS 1.1</h2><p id="updateStatus">Check the published version information.</p><button class="btn" onclick="checkUpdate()">Check for updates</button><div class="notice warn">This checker can notify about website releases. It cannot flash or install an Android operating system update.</div></div></section>
+<section class="page" id="recovery"><button class="back" onclick="showPage('settings')">← Settings</button><h1>Recovery</h1><div class="notice warn">Recovery controls are not enabled in this web prototype. Do not use a webpage to erase or flash your phone.</div><div class="group glass"><div class="row"><div><b>Factory Reset</b><small>Requires native recovery implementation</small></div><span class="pill">Unavailable</span></div><div class="row"><div><b>Remove AURA OS</b><small>Requires verified computer recovery tool</small></div><span class="pill">Unavailable</span></div></div></section>
+<section class="page" id="about"><button class="back" onclick="showPage('settings')">← Settings</button><h1>About AURA OS</h1><div class="hero glass"><h2>AURA OS 1.1</h2><p>Liquid Glass Interface Preview</p><p>Platform: Browser prototype</p><p>Device OS integration: Not installed</p><p>Project: Open source development</p></div></section>
 </main>
-
-<nav>
- <button onclick="openPage('home')"><svg width="22" height="22"><use href="#i-home"/></svg><span>Home</span></button>
- <button onclick="openPage('apps')">▦<span>Apps</span></button>
- <button onclick="openPage('control')">☷<span>Control</span></button>
- <button onclick="openPage('settings')"><svg width="22" height="22"><use href="#i-settings"/></svg><span>Settings</span></button>
-</nav>
-
-<div id="lock"><div>AURA OS</div><div><div class="bigtime" id="lockTime"></div><p id="lockDate"></p></div><button onclick="unlock()">Unlock</button></div>
-<div id="toast"></div>
-
+<nav><button data-nav="home" class="active" onclick="showPage('home')"><svg><use href="#home"/></svg><span>Home</span></button><button data-nav="apps" onclick="showPage('apps')"><svg><use href="#store"/></svg><span>Apps</span></button><button data-nav="control" onclick="showPage('control')"><svg><use href="#wifi"/></svg><span>Control</span></button><button data-nav="settings" onclick="showPage('settings')"><svg><use href="#settings"/></svg><span>Settings</span></button></nav>
+<div id="toast" role="status"></div>
+<div id="lock"><div class="brand">AURA</div><div><div class="bigtime" id="lockTime"></div><p id="lockDate"></p></div><button onclick="unlock()">Unlock preview</button></div>
 <script>
-const pages=['home','apps','settings','control','personal','notifications','auraid','browser','camera','calculator','store','files','media','calendar','clockapp','updates','about'];
-function openPage(id){
- pages.forEach(p=>document.getElementById(p).classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
- if(id==='updates')checkUpdate();
-}
-function toast(s){
- let t=document.getElementById('toast');t.textContent=s;t.style.display='block';
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300);
-}
-function updateClock(){
- let d=new Date(),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
- document.getElementById('clock').textContent=t;
- document.getElementById('clock2').textContent=t;
- document.getElementById('clockSmall').textContent=t;
- document.getElementById('date').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
- document.getElementById('calendarDate').textContent=d.toDateString();
- document.getElementById('lockTime').textContent=t;
- document.getElementById('lockDate').textContent=d.toDateString();
-}
-updateClock();setInterval(updateClock,1000);
-
-const apps=[
- ['Camera','camera','i-camera'],['Chrome','browser','i-chrome'],
- ['Play Store','store','i-play'],['YouTube','browser','i-youtube'],
- ['Maps','browser','i-maps'],['Gmail','browser','i-mail'],
- ['Gallery','files','i-gallery'],['Phone','home','i-phone'],
- ['Calendar','calendar','i-calendar'],['Music','media','i-music'],
- ['Files','files','i-files'],['Clock','clockapp','i-clock'],
- ['Settings','settings','i-settings'],['Calculator','calculator','i-settings'],
- ['AURA ID','auraid','i-home'],['Updates','updates','i-battery']
+const $=id=>document.getElementById(id);
+const appData=[['Camera','camera','camera'],['Browser','browser','browser'],['Play Store','store','store'],['YouTube','browser','video'],['Maps','browser','map'],['Mail','browser','mail'],['Gallery','files','image'],['Phone','home','phone'],['Calendar','calendar','calendar'],['Music','media','music'],['Files','files','files'],['Clock','clockapp','clock'],['Settings','settings','settings'],['Calculator','calculator','calc'],['AURA ID','auraid','user'],['Updates','updates','update']];
+const categories=[
+{title:'System',desc:'System behaviour, navigation and device information',icon:'settings',items:[['System language','Choose the interface language.','select',['English','Urdu','Arabic']],['Date & time','Date and time display preferences.','open'],['Navigation mode','Choose how this preview is navigated.','select',['Gesture preview','Button preview']],['System sounds','Interface sound preference.','toggle'],['Developer options','Development information for this prototype.','info']]},
+{title:'Display',desc:'Brightness, text, screen and visual comfort',icon:'display',items:[['Brightness','Adjust brightness of this interface.','range'],['Text size','Adjust interface text scale.','range'],['Dark appearance','Use the dark AURA appearance.','toggle'],['Reduce motion','Reduce interface animations.','toggle'],['Screen timeout','Screen timeout is controlled by Android.','info']]},
+{title:'Personalization',desc:'Wallpapers, accent colours and Liquid Glass',icon:'image',items:[['Wallpaper','Choose an AURA wallpaper.','personal'],['Liquid Glass','Transparency and blur controls.','personal'],['Accent colour','Choose the interface accent.','color'],['App layout','Home screen layout preference.','select',['4 columns','5 columns']]]},
+{title:'Security & Privacy',desc:'Privacy preferences and account security information',icon:'shield',items:[['Privacy overview','Browser permissions used by this preview.','info'],['Camera permission','Camera access is requested only when opening Camera.','info'],['Microphone permission','No microphone recording is implemented.','info'],['Screen lock','This preview lock is not device authentication.','info'],['AURA ID','Manage the local profile preview.','auraid']]},
+{title:'Network & Internet',desc:'Network preference previews',icon:'network',items:[['Wi-Fi','The browser cannot toggle Android Wi-Fi.','info'],['Bluetooth','The browser cannot toggle system Bluetooth.','info'],['Mobile data','Mobile data is controlled by Android.','info'],['Airplane mode','Airplane mode is controlled by Android.','info'],['Hotspot','Hotspot controls require native system access.','info']]},
+{title:'Applications',desc:'Application list and browser app preferences',icon:'store',items:[['App library','Browse the AURA app collection.','apps'],['Default apps','Default app handling is controlled by Android.','info'],['App permissions','Manage site permissions in browser settings.','info']]},
+{title:'Storage',desc:'File picker and storage access limitations',icon:'files',items:[['Choose a file','Select a file using the browser picker.','files'],['Storage usage','Full device storage information requires native integration.','info']]},
+{title:'Users & Accounts',desc:'AURA ID profile and account management',icon:'user',items:[['AURA ID','Create or manage a local profile preview.','auraid'],['Device accounts','Android account management is not available to webpages.','info']]},
+{title:'Updates',desc:'Check the published AURA web version',icon:'update',items:[['Software update','Check version.json for a newer web release.','updates'],['Release notes','Website release information.','updates']]},
+{title:'Recovery',desc:'Recovery and restore information',icon:'shield',items:[['Recovery mode','Native recovery is not available in this prototype.','recovery'],['Factory reset','Requires native recovery and confirmation.','recovery'],['Remove AURA OS','Requires verified computer recovery software.','recovery']]},
+{title:'About AURA OS',desc:'Version, project and platform details',icon:'info',items:[['Version information','AURA OS 1.1 interface preview.','about'],['Open source project','View the project repository.','repo']]}
 ];
-function appButton(a){
- let b=document.createElement('button');b.className='app';
- b.innerHTML='<div class="appicon"><svg><use href="#'+a[2]+'"/></svg></div><small>'+a[0]+'</small>';
- b.onclick=()=>openPage(a[1]);return b;
-}
-apps.slice(0,8).forEach(a=>document.getElementById('appGrid').appendChild(appButton(a)));
-apps.forEach(a=>document.getElementById('allApps').appendChild(appButton(a)));
-
-const settings={
-"Connectivity":[
-["Wi-Fi","Wireless network preference","toggle"],["Bluetooth","Connected device preference","toggle"],["Mobile Data","Mobile network preference","toggle"],["Airplane Mode","Wireless connection preference","toggle"],["Hotspot","Personal hotspot preference","toggle"],["VPN","VPN configuration","open"],["SIM Cards","SIM management preview","open"],["NFC","Near-field communication","toggle"],["Private DNS","DNS configuration","open"],["Data Usage","Data usage overview","open"]],
-"Notifications":[
-["Notifications","Notification preferences","toggle"],["Lock Screen Notifications","Show notifications on lock screen","toggle"],["App Notifications","App notification preferences","open"],["Notification History","Notification history preview","open"],["Do Not Disturb","Quiet mode preference","toggle"],["Scheduled Summary","Notification schedule","open"],["Sounds","Notification sounds","open"]],
-"Display & Appearance":[
-["Dark Mode","Dark appearance preference","toggle"],["Auto Brightness","Automatic brightness preference","toggle"],["Brightness","Screen brightness preference","range"],["Text Size","Text scaling preference","range"],["Display Zoom","Display scaling preference","range"],["Refresh Rate","Refresh rate preference","open"],["Always On Display","Always on display preference","toggle"],["Screen Timeout","Screen timeout preference","open"],["Night Light","Warm display preference","toggle"],["Reduce Motion","Animation preference","toggle"],["Wallpaper","Customize wallpaper","personal"],["Liquid Glass","Glass appearance settings","personal"]],
-"Sound & Haptics":[
-["Ringtone","Ringtone preference","open"],["Notification Sound","Notification sound preference","open"],["Media Volume","Media volume preference","range"],["Alarm Volume","Alarm volume preference","range"],["Vibration","Vibration preference","toggle"],["Keyboard Sounds","Keyboard sound preference","toggle"],["Touch Sounds","Touch sound preference","toggle"],["System Haptics","Haptic feedback preference","toggle"]],
-"Privacy & Security":[
-["Location Services","Location access preference","toggle"],["Camera Access","Camera access preference","toggle"],["Microphone Access","Microphone access preference","toggle"],["Contacts Permission","Contacts permission preference","open"],["Photos Permission","Photo access preference","open"],["Tracking","Tracking preference","toggle"],["Privacy Dashboard","Privacy overview","open"],["App Permissions","Permission manager preview","open"],["Screen Lock","Lock preference","open"],["Biometrics","Biometric settings preview","open"],["Password Manager","Password settings preview","open"]],
-"Battery & Storage":[
-["Battery Saver","Power saving preference","toggle"],["Battery Percentage","Battery status display","toggle"],["Charging Information","Charging information preview","open"],["Background Activity","Background app preference","open"],["Storage","Storage information preview","open"],["Memory","Memory information preview","open"],["App Storage","Application storage preview","open"]],
-"Apps & Defaults":[
-["Installed Apps","Application manager preview","open"],["Default Apps","Default app preferences","open"],["App Cloning","App cloning preview","open"],["App Startup","Startup preferences","open"],["Unused Apps","Unused application preferences","open"]],
-"Accessibility":[
-["Voice Control","Voice control preview","toggle"],["Screen Reader","Screen reader preference","toggle"],["Magnification","Magnification preference","toggle"],["Color Correction","Color display preference","toggle"],["Captions","Caption preference","toggle"],["Mono Audio","Audio preference","toggle"],["Reduce Motion","Motion preference","toggle"]],
-"General & System":[
-["Language & Region","Language preference","open"],["Date & Time","Time and date preferences","open"],["Keyboard","Keyboard preferences","open"],["Gestures","Navigation preferences","open"],["Navigation Mode","Navigation preferences","open"],["Backup & Restore","Backup preferences preview","open"],["System Update","Check for AURA updates","updates"],["Developer Options","Developer options preview","open"],["Reset Options","Reset preferences preview","open"],["About Phone","Device information preview","about"]]
-};
-
-let settingsList=document.getElementById('settingsList');
-Object.entries(settings).forEach(([category,items])=>{
- let group=document.createElement('div');group.className='group glass';
- let h=document.createElement('h3');h.textContent=category;group.appendChild(h);
- items.forEach(([name,desc,type])=>{
-  let row=document.createElement('div');row.className='settingrow settingItem';row.dataset.name=(name+' '+desc).toLowerCase();
-  let left=document.createElement('div');left.className='settingleft';
-  let sym=document.createElement('div');sym.className='symbol';sym.innerHTML='<svg><use href="#i-settings"/></svg>';
-  let label=document.createElement('div');label.innerHTML='<b></b><small></small>';
-  label.querySelector('b').textContent=name;label.querySelector('small').textContent=desc;
-  left.append(sym,label);row.append(left);
-  if(type==='toggle'){
-   let l=document.createElement('label');l.className='switch';
-   let i=document.createElement('input');i.type='checkbox';i.checked=localStorage.getItem('aura-'+name)==='true';
-   i.onchange=()=>{localStorage.setItem('aura-'+name,i.checked);toast(name+' preference saved')};
-   l.append(i,document.createElement('span'));l.lastChild.className='track';row.append(l);
-  }else if(type==='range'){
-   let i=document.createElement('input');i.type='range';i.min=0;i.max=100;i.value=localStorage.getItem('aura-'+name)||60;
-   i.style.width='95px';i.oninput=()=>{localStorage.setItem('aura-'+name,i.value);if(name==='Brightness')brightness(i.value)};
-   row.append(i);
-  }else{
-   let b=document.createElement('button');b.className='btn';b.textContent='›';b.onclick=()=>type==='open'?toast(name+' is a preference preview'):openPage(type);
-   row.append(b);
-  }
-  group.append(row);
- });
- settingsList.append(group);
-});
-function filterSettings(q){
- q=q.toLowerCase();
- document.querySelectorAll('.settingItem').forEach(r=>r.style.display=r.dataset.name.includes(q)?'flex':'none');
- document.querySelectorAll('#settingsList .group').forEach(g=>g.style.display=[...g.querySelectorAll('.settingItem')].some(r=>r.style.display!=='none')?'block':'none');
-}
-const controls=['Wi-Fi','Bluetooth','Airplane Mode','Do Not Disturb','Battery Saver','Location'];
-controls.forEach(n=>{
- let b=document.createElement('button');b.className='tile glass';
- b.textContent=n;b.onclick=()=>{b.classList.toggle('active');toast(n+' preference changed (demo)')};
- document.getElementById('controlTiles').append(b);
-});
-function brightness(v){document.body.style.filter='brightness('+Math.max(.5,v/100)+')'}
-function glassOpacity(v){document.documentElement.style.setProperty('--glass','rgba(255,255,255,'+(v/100)+')')}
-function glassBlur(v){document.documentElement.style.setProperty('--blur',v+'px')}
-function wall(a,b){
- document.body.style.background='radial-gradient(ellipse at 15% 15%,'+a+',transparent 48%),radial-gradient(ellipse at 85% 80%,'+b+',transparent 48%),#101321';
- toast('Wallpaper changed');
-}
-function browse(){
- let u=document.getElementById('url').value.trim();
- if(!u)return;
- if(!/^https?:\/\//i.test(u))u='https://'+u;
- window.open(u,'_blank');
-}
-function calculate(){
- let s=document.getElementById('calc').value;
- if(!/^[0-9+\-*/().%\s]+$/.test(s)){toast('Invalid expression');return}
- try{document.getElementById('answer').textContent=Function('"use strict";return ('+s+')')()}catch(e){toast('Calculation error')}
-}
-let cameraStream;
-async function startCamera(){
- try{
-  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-  document.getElementById('video').srcObject=cameraStream;
- }catch(e){toast('Camera permission unavailable: '+e.message)}
-}
-function stopCamera(){if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
-function photo(){
- let v=document.getElementById('video'),c=document.getElementById('canvas');
- if(!v.videoWidth){toast('Start camera first');return}
- c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-}
-document.getElementById('filePicker').onchange=e=>toast(e.target.files[0]?.name||'');
-document.getElementById('musicPicker').onchange=e=>{let f=e.target.files[0];if(f)document.getElementById('player').src=URL.createObjectURL(f)};
-function lock(){document.getElementById('lock').style.display='flex'}
-function unlock(){document.getElementById('lock').style.display='none'}
-
-const CURRENT_VERSION='1.0.0';
-const VERSION_URL='https://raw.githubusercontent.com/ahmedfarazmangrio-jpg/aura-os/main/version.json';
-let availableUpdate=null;
-async function checkUpdate(){
- let status=document.getElementById('updateStatus');
- status.textContent='Checking official update information...';
- try{
-  let r=await fetch(VERSION_URL+'?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw Error('Version file unavailable');
-  let data=await r.json();
-  if(compareVersions(data.version,CURRENT_VERSION)>0){
-   availableUpdate=data;
-   document.getElementById('newVersion').textContent='AURA OS '+data.version+' is available';
-   document.getElementById('updateNotes').textContent=data.notes||'New improvements available.';
-   document.getElementById('updateBanner').style.display='block';
-   status.textContent='New version available!';
-  }else{
-   document.getElementById('updateBanner').style.display='none';
-   status.textContent='You are using the latest version.';
-  }
- }catch(e){
-  status.textContent='Could not check updates. Try again later.';
- }
-}
-function compareVersions(a,b){
- let x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
- for(let i=0;i<Math.max(x.length,y.length);i++){
-  if((x[i]||0)>(y[i]||0))return 1;
-  if((x[i]||0)<(y[i]||0))return -1;
- }
- return 0;
-}
-function applyUpdate(){
- if(!availableUpdate)return;
- if(availableUpdate.url)window.open(availableUpdate.url,'_blank');
- else{toast('Open AURA OS website and refresh to receive the published update');}
-}
-checkUpdate();
+let activeCamera=null,toastTimer=null;
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2500)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='settings')renderCategories($('settingsSearch')?.value||'');if(id==='updates')checkUpdate();if(id==='notifications')renderNotices()}
+function icon(name){return `<svg aria-hidden="true"><use href="#${name}"></use></svg>`}
+function appButton(a){let b=document.createElement('button');b.className='app';b.innerHTML=`<span class="app-icon">${icon(a[2])}</span><small>${a[0]}</small>`;b.onclick=()=>showPage(a[1]);return b}
+function renderApps(q=''){let list=appData.filter(a=>a[0].toLowerCase().includes(q.toLowerCase()));$('allApps').replaceChildren(...list.map(appButton))}
+$('homeApps').replaceChildren(...appData.slice(0,8).map(appButton));renderApps();
+function renderCategories(q=''){let host=$('categories');host.innerHTML='';categories.filter(c=>(c.title+' '+c.desc+' '+c.items.map(i=>i[0]+' '+i[1]).join(' ')).toLowerCase().includes(q.toLowerCase())).forEach(c=>{let box=document.createElement('div');box.className='setting-category glass';let head=document.createElement('button');head.className='category-head';head.style.cssText='width:100%;border:0;background:transparent;color:inherit;text-align:left';head.innerHTML=`<span class="symbol">${icon(c.icon)}</span><span><b>${c.title}</b><small>${c.desc}</small></span><span class="chev">›</span>`;head.onclick=()=>openCategory(c.title);box.append(head);host.append(box)})}
+function openCategory(title){let c=categories.find(x=>x.title===title);$('detailTitle').textContent=title;$('detailDescription').textContent=c.desc;let host=$('detailContent');host.innerHTML='';let group=document.createElement('div');group.className='group glass';c.items.forEach(item=>{let [name,desc,type,opts]=item;let row=document.createElement('div');row.className='row';let left=document.createElement('div');left.className='row-main';left.innerHTML=`<span class="symbol">${icon(c.icon)}</span><div><b>${name}</b><small>${desc}</small></div>`;row.append(left);let key='aura-setting-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');if(type==='toggle'){let lab=document.createElement('label');lab.className='switch';let inp=document.createElement('input');inp.type='checkbox';inp.checked=localStorage.getItem(key)==='true';inp.onchange=()=>{localStorage.setItem(key,inp.checked);toast(name+' preference saved')};lab.append(inp,document.createElement('span'));row.append(lab)}else if(type==='select'){let sel=document.createElement('select');opts.forEach(o=>{let op=document.createElement('option');op.textContent=o;op.value=o;sel.append(op)});sel.value=localStorage.getItem(key)||opts[0];sel.onchange=()=>{localStorage.setItem(key,sel.value);toast(name+' saved')};row.append(sel)}else if(type==='range'){let inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;inp.value=localStorage.getItem(key)||75;inp.style.width='105px';inp.oninput=()=>{localStorage.setItem(key,inp.value);if(name==='Brightness')document.body.style.filter=`brightness(${Math.max(.55,inp.value/100)})`;if(name==='Text size')document.documentElement.style.fontSize=(14+inp.value/100*3)+'px'};row.append(inp)}else{let b=document.createElement('button');b.className='icon-btn';b.textContent='›';b.onclick=()=>handleSettingAction(type,name);row.append(b)}group.append(row)});host.append(group);showPage('settingDetail')}
+function handleSettingAction(type,name){if(type==='personal')showPage('personal');else if(type==='auraid')showPage('auraid');else if(type==='apps')showPage('apps');else if(type==='updates')showPage('updates');else if(type==='recovery')showPage('recovery');else if(type==='files')showPage('files');else if(type==='about')showPage('about');else if(type==='repo')window.open('https://github.com/ahmedfarazmangrio-jpg/aura-os','_blank','noopener');else toast(name+': '+(name.includes('Wi-Fi')||name.includes('Bluetooth')||name.includes('Mobile')?'System control requires native Android integration.':'This option is informational in the web prototype.'))}
+function renderControls(){let names=['Wi-Fi','Bluetooth','Airplane mode','Do Not Disturb','Battery saver','Location'];$('controlTiles').innerHTML='';names.forEach(n=>{let b=document.createElement('button');b.className='tile';b.innerHTML=`${icon(n==='Wi-Fi'?'wifi':'settings')}<b>${n}</b><small class="sub">Preview preference</small>`;let key='aura-control-'+n;b.classList.toggle('active',localStorage.getItem(key)==='true');b.onclick=()=>{let next=localStorage.getItem(key)!=='true';localStorage.setItem(key,next);b.classList.toggle('active',next);toast(n+' visual preference '+(next?'on':'off')+' — Android system state unchanged')};$('controlTiles').append(b)})}
+renderControls();
+function setWall(a,b){document.documentElement.style.setProperty('--wall1',a);document.documentElement.style.setProperty('--wall2',b);localStorage.setItem('aura-wall',JSON.stringify([a,b]));toast('Wallpaper saved')}
+function setRange(id,prop,unit){$(id).addEventListener('input',e=>{document.documentElement.style.setProperty(prop,e.target.value+unit);localStorage.setItem('aura-'+id,e.target.value)})}
+setRange('brightnessRange','--unused','');$('brightnessRange').oninput=e=>{document.body.style.filter=`brightness(${Math.max(.55,e.target.value/100)})`;localStorage.setItem('aura-brightness',e.target.value)};
+$('blurRange').oninput=e=>{document.documentElement.style.setProperty('--blur',e.target.value+'px');localStorage.setItem('aura-blur',e.target.value)};
+$('opacityRange').oninput=e=>{document.documentElement.style.setProperty('--glass',`rgba(255,255,255,${e.target.value/100})`);localStorage.setItem('aura-opacity',e.target.value)};
+$('personalBlur').oninput=e=>{document.documentElement.style.setProperty('--blur',e.target.value+'px');localStorage.setItem('aura-blur',e.target.value)};
+$('accentColor').oninput=e=>{document.documentElement.style.setProperty('--accent',e.target.value);localStorage.setItem('aura-accent',e.target.value)};
+function loadPrefs(){try{let w=JSON.parse(localStorage.getItem('aura-wall'));if(w)setWall(w[0],w[1])}catch{}let op=localStorage.getItem('aura-opacity'),bl=localStorage.getItem('aura-blur'),ac=localStorage.getItem('aura-accent'),br=localStorage.getItem('aura-brightness');if(op){$('opacityRange').value=op;document.documentElement.style.setProperty('--glass',`rgba(255,255,255,${op/100})`)}if(bl){$('blurRange').value=bl;$('personalBlur').value=bl;document.documentElement.style.setProperty('--blur',bl+'px')}if(ac){$('accentColor').value=ac;document.documentElement.style.setProperty('--accent',ac)}if(br){$('brightnessRange').value=br;document.body.style.filter=`brightness(${Math.max(.55,br/100)})`}}
+loadPrefs();
+function updateClock(){let d=new Date(),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});['statusTime','homeTime','clockTime','lockTime'].forEach(id=>$(id).textContent=t);$('homeDate').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});$('clockFullDate').textContent=d.toDateString();$('calendarToday').textContent=d.toDateString();$('lockDate').textContent=d.toDateString()}
+updateClock();setInterval(updateClock,1000);
+function saveAuraProfile(){let data={name:$('idName').value.trim(),email:$('idEmail').value.trim(),username:$('idUsername').value.trim()};if(!data.name||!data.username){toast('Enter a display name and username');return}localStorage.setItem('aura-profile',JSON.stringify(data));renderProfile();toast('Local AURA profile saved')}
+function renderProfile(){try{let p=JSON.parse(localStorage.getItem('aura-profile'));if(p){$('idName').value=p.name||'';$('idEmail').value=p.email||'';$('idUsername').value=p.username||'';$('accountSummary').textContent='Signed in locally as @'+p.username;$('idHeading').textContent=p.name;$('idSub').textContent='@'+p.username}}catch{}}
+function deleteAuraProfile(){localStorage.removeItem('aura-profile');$('idName').value='';$('idEmail').value='';$('idUsername').value='';$('accountSummary').textContent='Create or manage your AURA account';$('idHeading').textContent='Your AURA ID';$('idSub').textContent='One account for your AURA experience.';toast('Local profile cleared')}
+renderProfile();
+function openWebsite(){let u=$('urlInput').value.trim();if(!u)return toast('Enter a website address');if(!/^https?:\/\//i.test(u))u='https://'+u;try{let parsed=new URL(u);if(!['http:','https:'].includes(parsed.protocol))throw 0;window.open(parsed.href,'_blank','noopener')}catch{toast('Invalid website address')}}
+let stream=null;async function startCamera(){if(!navigator.mediaDevices?.getUserMedia)return toast('Camera requires HTTPS and browser support');try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('cameraVideo').srcObject=stream}catch(e){toast('Camera permission unavailable: '+e.message)}}
+function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+function capturePhoto(){let v=$('cameraVideo'),c=$('cameraCanvas');if(!v.videoWidth)return toast('Start camera first');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);toast('Photo captured in preview — use screenshot to save')}
+$('filePicker').onchange=e=>{let f=e.target.files[0];$('fileInfo').textContent=f?`${f.name} · ${(f.size/1024).toFixed(1)} KB`:''};
+$('musicPicker').onchange=e=>{let f=e.target.files[0];if(f){$('audioPlayer').src=URL.createObjectURL(f);$('audioPlayer').play().catch(()=>{})}};
+function calculate(){let s=$('calcInput').value.trim();if(!s)return;let tokens=s.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/%]/g);if(!tokens||tokens.join('')!==s.replace(/\s+/g,''))return toast('Only basic arithmetic is supported');let pos=0;function expr(){let v=term();while(tokens[pos]==='+'||tokens[pos]==='-'){let op=tokens[pos++],n=term();v=op==='+'?v+n:v-n}return v}function term(){let v=factor();while(tokens[pos]==='*'||tokens[pos]==='/'||tokens[pos]==='%'){let op=tokens[pos++],n=factor();if((op==='/'||op==='%')&&n===0)throw Error();v=op==='*'?v*n:op==='/'?v/n:v%n}return v}function factor(){let t=tokens[pos++];if(t==='+')return factor();if(t==='-')return -factor();if(t==='('){let v=expr();if(tokens[pos++]!==')')throw Error();return v}if(!t||!/^(\d+\.?\d*|\.\d+)$/.test(t))throw Error();return Number(t)}try{let result=expr();if(pos!==tokens.length||!Number.isFinite(result))throw Error();$('calcResult').textContent='= '+Number(result.toPrecision(10))}catch{$('calcResult').textContent='';toast('Check the expression')}}
+let notices=['Welcome to AURA OS 1.1','Liquid Glass interface preview is ready'];function renderNotices(){$('noticeList').innerHTML=notices.length?notices.map(n=>`<div class="row"><div class="row-main"><span class="symbol">${icon('info')}</span><div><b>AURA OS</b><small>${escapeText(n)}</small></div></div><span class="pill">Now</span></div>`).join(''):'<div class="row"><p>No notifications</p></div>'}function clearNotices(){notices=[];renderNotices();toast('Notifications cleared')}function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lock(){ $('lock').style.display='flex'}function unlock(){$('lock').style.display='none'}
+const CURRENT_VERSION='1.1.0',VERSION_URL='https://raw.githubusercontent.com/ahmedfarazmangrio-jpg/aura-os/main/version.json';
+async function checkUpdate(){let status=$('updateStatus');status.textContent='Checking published website version...';try{let r=await fetch(VERSION_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();let d=await r.json();status.textContent=compareVersions(d.version,CURRENT_VERSION)>0?'A newer website release is available: '+d.version:'This interface matches the latest version information.'}catch{status.textContent='Could not retrieve version.json. Check your internet connection or published file.'}}
+function compareVersions(a,b){let x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){let p=x[i]||0,q=y[i]||0;if(p>q)return 1;if(p<q)return -1}return 0}
+renderNotices();
 </script>
-</body>
-</html>
+</body></html>
